@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d1117">
+<title>Body OS</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+@font-face{font-family:Plex;font-weight:400;src:url(../fonts/IBMPlexSansArabic-arabic-400.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Plex;font-weight:500;src:url(../fonts/IBMPlexSansArabic-arabic-500.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Plex;font-weight:700;src:url(../fonts/IBMPlexSansArabic-arabic-700.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Plex;font-weight:400;src:url(../fonts/IBMPlexSansArabic-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF}
+@font-face{font-family:Plex;font-weight:500;src:url(../fonts/IBMPlexSansArabic-latin-500.woff2) format('woff2');unicode-range:U+0000-00FF}
+@font-face{font-family:Plex;font-weight:700;src:url(../fonts/IBMPlexSansArabic-latin-700.woff2) format('woff2');unicode-range:U+0000-00FF}
+:root{--bg:#0d1117;--card:#161b22;--card2:#1c232d;--tx:#e6edf3;--mu:#9aa7b5;--ac:#f5a524;--ac2:#2ea043;--bd:#2a3340;--bad:#f85149;--ok:#3fb950;--w:#3a2e12;--fs:16px}
+[data-theme=light]{--bg:#f4f6f8;--card:#fff;--card2:#eef1f4;--tx:#15202b;--mu:#566472;--ac:#c77700;--ac2:#1a7f37;--bd:#d6dde4;--bad:#cf222e;--ok:#1a7f37;--w:#fff4d6}
+[data-fs=lg]{--fs:18px}[data-fs=xl]{--fs:20px}
+*{box-sizing:border-box}
+html{font-size:var(--fs)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Plex,'Noto Naskh Arabic','Segoe UI',Tahoma,sans-serif;line-height:1.75;padding-bottom:78px;-webkit-text-size-adjust:100%}
+a{color:var(--ac);text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px 14px 20px;outline:0}
+h1,h2,h3,h4{line-height:1.4;margin:.6em 0 .4em}h2{font-size:1.45rem}h3{font-size:1.15rem}h4{font-size:1rem;color:var(--ac)}
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:8px;padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top))}
+.logo{font-weight:700;color:var(--tx);display:flex;align-items:center;gap:6px;white-space:nowrap}.logo img{border-radius:6px}
+.gs{flex:1;display:flex;gap:4px}.gs input{flex:1;min-width:0}
+.gear{font-size:1.3rem}
+input,select,textarea,button{font:inherit;color:var(--tx)}
+input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{width:100%;background:var(--card2);border:1px solid var(--bd);border-radius:10px;padding:9px 11px;min-height:44px}
+textarea{min-height:80px}
+.gs button,.btn{background:var(--ac);color:#111;border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;display:inline-block;min-height:44px}
+.gs button{background:var(--card2);padding:6px 10px}
+.btn.ghost{background:transparent;border:1px solid var(--ac);color:var(--ac)}
+.lnk{background:none;border:0;color:var(--ac);cursor:pointer;padding:6px;text-decoration:underline}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin:12px 0}
+.warn-card{background:var(--w);border-color:var(--ac)}
+.hero{display:flex;justify-content:space-between;align-items:center;gap:10px;background:linear-gradient(135deg,#1f2a1a,#2a2008);border:1px solid var(--bd);border-radius:16px;padding:16px;margin:8px 0}
+[data-theme=light] .hero{background:linear-gradient(135deg,#e9f7e2,#fff1cc)}
+.hero h1{margin:0;font-size:1.8rem}.hero p{margin:4px 0 0;color:var(--mu)}
+.streak{text-align:center;background:var(--card);border-radius:12px;padding:8px 14px}.streak b{display:block;font-size:1.8rem;color:var(--ac)}.streak span{font-size:.8rem;color:var(--mu)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:2px;color:var(--tx)}
+.tile i{font-style:normal;font-size:1.5rem}.tile span{color:var(--mu);font-size:.85rem}
+.stats{display:flex;gap:8px;flex-wrap:wrap}.stats>div{flex:1;min-width:90px;background:var(--card2);border-radius:10px;padding:8px;text-align:center}.stats b{display:block;font-size:1.4rem}.stats span{font-size:.78rem;color:var(--mu)}
+.list{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;flex-direction:column;background:var(--card2);border-radius:10px;padding:10px 12px;color:var(--tx);border:1px solid var(--bd)}.row span{color:var(--mu);font-size:.85rem}
+.track{display:flex;gap:12px;color:var(--tx)}.tn{font-size:1.5rem;font-weight:700;color:var(--ac);min-width:34px}.track p{margin:2px 0 8px;color:var(--mu);font-size:.9rem}.track small{color:var(--mu)}
+.pb{height:8px;background:var(--card2);border-radius:6px;overflow:hidden;margin:6px 0}.pb i{display:block;height:100%;background:var(--ac2)}
+.bd{display:inline-block;background:var(--card2);border:1px solid var(--bd);border-radius:20px;padding:0 9px;font-size:.75rem;color:var(--mu)}.bd.demo{background:#5a3a00;color:#ffd27a;border-color:#a06a00}
+.chip{display:inline-block;background:var(--card2);border:1px solid var(--bd);border-radius:20px;padding:2px 10px;margin:2px;font-size:.85rem;color:var(--tx)}
+.back{display:inline-block;margin:4px 0;font-size:.95rem}
+.meta{color:var(--mu);margin:0 0 8px;font-size:.9rem}
+.note{color:var(--mu);font-size:.85rem}
+.empty{background:var(--card);border:1px dashed var(--bd);border-radius:12px;padding:20px;text-align:center;color:var(--mu)}
+.lesson p,.lesson li{font-size:1.02rem}.lesson h3{color:var(--ac)}.lesson table{width:100%;border-collapse:collapse}
+.lesson blockquote{margin:10px 0;padding:8px 12px;border-inline-start:3px solid var(--ac);background:var(--card);border-radius:8px}
+.goals ul,.refs{padding-inline-start:20px;margin:4px 0}.refs li{margin:4px 0}
+.pn{display:flex;justify-content:space-between;gap:8px;margin:14px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.q .opt{display:block;padding:8px;border:1px solid var(--bd);border-radius:10px;margin:6px 0;background:var(--card2)}
+.why{font-size:.9rem;margin-top:6px}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.exgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.excard{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px;color:var(--tx);display:flex;flex-direction:column;gap:2px}
+.excard img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:#fff}.excard small{color:var(--mu);direction:ltr;text-align:right}
+.imgs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.imgs figure{margin:0}.imgs img{width:100%;border-radius:10px;background:#fff}.imgs figcaption{font-size:.8rem;color:var(--mu);text-align:center}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:4px 10px}.kv span{color:var(--mu)}
+.t{width:100%;border-collapse:collapse;font-size:.92rem}.t th,.t td{border-bottom:1px solid var(--bd);padding:6px 4px;text-align:start;vertical-align:top}.t th{color:var(--mu);font-weight:500}
+.t input.mi{width:70px;min-height:36px;padding:4px 6px}
+.form label{display:block;margin:8px 0}.form label.inl,label.inl{display:inline-flex;gap:6px;align-items:center;margin:4px 10px 4px 0}
+.form input[type=range]{width:100%}fieldset{border:1px solid var(--bd);border-radius:10px;margin:8px 0}legend{color:var(--mu);padding:0 6px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:6px 0}.tabs a{white-space:nowrap;padding:6px 12px;border-radius:20px;border:1px solid var(--bd);color:var(--tx)}.tabs a.on{background:var(--ac);color:#111;border-color:var(--ac)}
+.chart{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px;margin:10px 0}.chart .ct{font-weight:500;font-size:.9rem}.chart svg{width:100%;height:auto;direction:ltr}
+.cp{fill:none;stroke:var(--ac);stroke-width:2.2}.cd{fill:var(--ac)}.cl{fill:var(--mu);font-size:9px}.ax{stroke:var(--bd)}
+.ach{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ac{background:var(--card2);border-radius:10px;padding:8px;opacity:.5;display:flex;flex-direction:column}.ac.on{opacity:1}.ac span{font-size:.82rem}
+.vid iframe,.emb iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px}
+nav.tab{position:fixed;bottom:0;inset-inline:0;background:var(--card);border-top:1px solid var(--bd);display:flex;z-index:30;padding-bottom:env(safe-area-inset-bottom)}
+nav.tab a{flex:1;text-align:center;padding:6px 2px;color:var(--mu);font-size:1.2rem;line-height:1.2;min-height:52px}nav.tab a span{display:block;font-size:.7rem}nav.tab a.on{color:var(--ac)}
+#toast{position:fixed;bottom:90px;inset-inline:16px;background:#222;color:#fff;border-radius:10px;padding:10px 14px;opacity:0;pointer-events:none;transition:.25s;z-index:50;text-align:center}#toast.show{opacity:1}
+pre{overflow:auto;background:var(--card2);padding:8px;border-radius:8px;font-size:.8rem;white-space:pre-wrap}
+@media(min-width:700px){.exgrid{grid-template-columns:repeat(3,1fr)}.grid2{grid-template-columns:repeat(4,1fr)}}
+@media print{.top,nav.tab,.noprint,#toast,.back{display:none!important}body{background:#fff;color:#000;padding:0}.card{border:1px solid #999;break-inside:avoid;background:#fff}a{color:#000}}
+
+</style>
+</head>
+<body>
+<header class="top"><a href="#/" class="logo"><img src="icons/icon-192.png" alt="" width="28" height="28"> Body OS</a>
+<form id="gs" class="gs" role="search"><input id="gq0" type="search" placeholder="بحث في كل التطبيق" aria-label="بحث"><button aria-label="بحث">🔍</button></form>
+<a href="#/settings" class="gear" aria-label="الإعدادات">⚙️</a></header>
+<main id="app" tabindex="-1"></main>
+<nav class="tab" aria-label="التنقل">
+<a href="#/" data-g="home">🏠<span>الرئيسية</span></a>
+<a href="#/academy" data-g="academy,track,lesson,quiz,glossary">📘<span>الأكاديمية</span></a>
+<a href="#/library" data-g="library,ex,builder,program">🏋️<span>التمارين</span></a>
+<a href="#/lab" data-g="lab,test,nutrition,recovery">⏱️<span>القياس</span></a>
+<a href="#/profile" data-g="profile,challenges,videos,admin">👤<span>أنا</span></a>
+</nav>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>window.BO_VERSION="4.6";</script>
+<script>
+/* Body OS: مكتبة مساعدة: تطبيع عربي، تخزين، حسابات */
+(function(){
+const AR_DIG={'٠':0,'١':1,'٢':2,'٣':3,'٤':4,'٥':5,'٦':6,'٧':7,'٨':8,'٩':9,'۰':0,'۱':1,'۲':2,'۳':3,'۴':4,'۵':5,'۶':6,'۷':7,'۸':8,'۹':9};
+function norm(s){
+  s=String(s==null?'':s).toLowerCase();
+  s=s.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,'').replace(/\u0640/g,'');
+  s=s.replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ء/g,'');
+  s=s.replace(/[٠-٩۰-۹]/g,d=>AR_DIG[d]);
+  s=s.replace(/\s+/g,' ').trim();
+  return s;
+}
+function matches(hay,q){
+  const h=norm(hay);const parts=norm(q).split(' ').filter(Boolean);
+  return parts.every(p=>h.includes(p)||(p.length>3&&p.startsWith('ال')&&h.includes(p.slice(2))));
+}
+/* تخزين */
+const KEY='bodyos.v1';
+const DEF={settings:{theme:'dark',lang:'ar',remindEnabled:false,remindTime:'18:00',remindDays:[0,1,2,3,4,5,6],demo:true},profile:{},measures:[],logs:[],programs:[],tests:[],recovery:[],quiz:{},done:{},bookmarks:[],challenges:{},ach:{},overrides:{}};
+let S;
+function load(){
+  try{S=JSON.parse(localStorage.getItem(KEY))||null}catch(e){S=null}
+  if(!S){S=JSON.parse(JSON.stringify(DEF))}
+  for(const k in DEF){if(!(k in S))S[k]=JSON.parse(JSON.stringify(DEF[k]))}
+  return S;
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){alert('تعذّر الحفظ: المساحة ممتلئة. صدّر نسخة احتياطية.')}}
+function get(){return S||load()}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function exportAll(){return JSON.stringify({app:'BodyOS',version:1,exported:new Date().toISOString(),data:get()},null,1)}
+function importAll(txt){const o=JSON.parse(txt);if(!o||o.app!=='BodyOS'||!o.data)throw new Error('ملف غير صالح');S=o.data;load();S=Object.assign(JSON.parse(JSON.stringify(DEF)),o.data);save();return true}
+/* حسابات */
+const C={};
+C.bmi=function(kg,cm){const m=cm/100;return kg/(m*m)};
+C.bmiCat=function(b,age){
+  if(age!=null&&age<18)return 'للأقل من 18 سنة يُفسَّر مؤشر كتلة الجسم بالنسبة للعمر والجنس (منحنيات النمو)، لذلك لا يُصنَّف هنا بالجدول المخصص للبالغين.';
+  if(b<18.5)return 'أقل من المعدل (أقل من 18.5)';
+  if(b<25)return 'ضمن المدى المعتاد (18.5 – 24.9)';
+  if(b<30)return 'أعلى من المدى المعتاد (25 – 29.9)';
+  return '30 فأكثر';
+};
+C.bmr=function(sex,kg,cm,age){return 10*kg+6.25*cm-5*age+(sex==='f'?-161:5)};
+C.act={1.2:'قليل الحركة (مكتبي بلا تمرين)',1.375:'نشاط خفيف (1–3 أيام/أسبوع)',1.55:'نشاط متوسط (3–5 أيام)',1.725:'نشاط عالٍ (6–7 أيام)',1.9:'نشاط شديد جدًا (تدريب مرتين يوميًا أو عمل بدني شاق)'};
+C.macros=function(kg,tdee,goal){
+  let kcal=tdee,pk=1.6;
+  if(goal==='cut'){kcal=tdee*0.85;pk=2.0}
+  else if(goal==='gain'){kcal=tdee*1.10;pk=1.8}
+  else if(goal==='endurance'){pk=1.4}
+  const p=pk*kg;const fat=Math.max(0.8*kg,(kcal*0.25)/9);
+  const carb=Math.max(0,(kcal-p*4-fat*9)/4);
+  return {kcal:Math.round(kcal),p:Math.round(p),f:Math.round(fat),c:Math.round(carb),pk};
+};
+C.water=function(kg,trainHours){return Math.round((kg*35+ (trainHours||0)*600)/50)*50};
+C.epley=function(w,r){return r<=1?w:w*(1+r/30)};
+C.brzycki=function(w,r){return r>=37?NaN:(r<=1?w:w*36/(37-r))};
+C.hrmax=function(age){return Math.round(208-0.7*age)};
+C.zones=function(age,rest){
+  const mx=C.hrmax(age);const out=[];
+  const z=[[0.5,0.6,'1: تعافي نشط'],[0.6,0.7,'2: تحمل أساسي (مريح)'],[0.7,0.8,'3: تحمل متوسط'],[0.8,0.9,'4: عتبة (شديد)'],[0.9,1.0,'5: جهد أقصى']];
+  for(const [a,b,n] of z){
+    if(rest){const rr=mx-rest;out.push({n,lo:Math.round(rest+a*rr),hi:Math.round(rest+b*rr)})}
+    else out.push({n,lo:Math.round(a*mx),hi:Math.round(b*mx)});
+  }
+  return {mx,zones:out};
+};
+C.navyBF=function(sex,cm,neck,waist,hip){
+  const l=Math.log10;
+  if(sex==='m'){if(waist<=neck)return NaN;return 495/(1.0324-0.19077*l(waist-neck)+0.15456*l(cm))-450}
+  if(waist+hip<=neck)return NaN;
+  return 495/(1.29579-0.35004*l(waist+hip-neck)+0.22100*l(cm))-450;
+};
+C.whtr=function(waist,cm){return waist/cm};
+C.pace=function(distKm,min){return min/distKm};
+window.BO={norm,matches,load,save,get,uid,today,exportAll,importAll,C};
+})();
+
+</script>
+<script src="d1.js"></script>
+<script src="d2.js"></script>
+<script src="d3.js"></script><script src="d5.js"></script><script src="d4.js"></script>
+<script>
+/* Body OS: التطبيق الرئيسي */
+(function(){
+const {norm,matches,get,save,uid,today,C}=BO;
+const S0=BO.load();
+const $=(s,r)=> (r||document).querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app=$('#app');
+const EQ={bw:'وزن الجسم',db:'دمبل',bb:'بار حديد',band:'حزام مطاطي',cable:'كيبل',machine:'جهاز',kb:'كيتل بيل',other:'أدوات أخرى'};
+const PAT={squat:'سكوات',hinge:'مفصلة الورك',lunge:'طعنات/أحادي الرجل',bridge:'جسر/أرداف',push_h:'دفع أفقي',push_v:'دفع رأسي',pull_h:'سحب أفقي',pull_v:'سحب رأسي',core:'الجذع',arms:'الذراعان',delt:'الكتف',calf:'السمانة',carry:'حمل ومشي',cardio:'تحمل',plyo:'بليومترك',speed:'سرعة',mobility:'حركة ومرونة',stretch:'إطالة'};
+const ABIL={strength:'قوة',hypertrophy:'تضخم عضلي',endurance:'تحمل',power:'قدرة انفجارية',speed:'سرعة',agility:'رشاقة',balance:'توازن',coordination:'توافق',mobility:'مرونة وحركة'};
+const LV={1:'مبتدئ',2:'متوسط',3:'متقدم'};
+const CAT={upper:'الجزء العلوي',lower:'الجزء السفلي',core:'الجذع',full:'الجسم كامل'};
+const TYPE={warmup:'إحماء',main:'رئيسي',cooldown:'تهدئة / استشفاء'};
+const GOALS={strength:'زيادة القوة',hypertrophy:'زيادة الكتلة العضلية',endurance:'تحسين التحمل',speed:'تطوير السرعة',agility:'تطوير الرشاقة',mobility:'تحسين المرونة والحركة',fitness:'تحسين اللياقة العامة',performance:'تحسين الأداء الرياضي',ret:'العودة التدريجية للنشاط'};
+
+/* ===== المحتوى المدمج + المخصص ===== */
+function custom(){const s=get();if(!s.custom)s.custom={lessons:[],ex:[],videos:[],gloss:[],tests:[]};return s.custom}
+function allEx(){return (window.EX||[]).concat(custom().ex||[])}
+function allTracks(){
+  const T=(window.TRACKS||[]).map(t=>Object.assign({},t));
+  const cl=custom().lessons||[];
+  cl.forEach(l=>{let t=T.find(x=>x.id===l.track);if(!t){t={id:l.track||'custom',ar:'دروس مضافة',en:'Custom',lv:'',desc:'دروس أضفتها بنفسك.',units:[]};T.push(t)}
+    let u=t.units.find(x=>x.t==='دروس مضافة');if(!u){u={t:'دروس مضافة',lessons:[],quiz:[]};t.units=t.units.concat([u])}
+    u.lessons=u.lessons.concat([l]);});
+  return T;
+}
+function allVideos(){return (window.VIDEOS||[]).concat(custom().videos||[])}
+function allGloss(){return (window.GLOSS||[]).concat(custom().gloss||[])}
+function exById(id){return allEx().find(e=>e.id===id)}
+function lessonIndex(){const m={};allTracks().forEach(t=>t.units.forEach((u,ui)=>u.lessons.forEach(l=>{m[l.id]={t,u,ui,l}})));return m}
+const imgOf=(e,i)=>e.img?e.img[i]:('img/ex/'+e.id+'/'+i+'.jpg');
+
+/* ===== مساعدات واجهة ===== */
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2600)}
+function go(h){location.hash=h}
+function fmtD(d){try{return new Date(d+'T00:00:00').toLocaleDateString('ar-EG',{day:'numeric',month:'short',year:'numeric'})}catch(e){return d}}
+function badge(t,c){return `<span class="bd ${c||''}">${esc(t)}</span>`}
+function demoTag(x){return x&&x.demo?badge('تجريبي','demo'):''}
+function emptyBox(t,btn){return `<div class="empty">${esc(t)}${btn||''}</div>`}
+function num(v){const n=parseFloat(String(v).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(',','.'));return isNaN(n)?null:n}
+function chart(pts,opt){
+  opt=opt||{};if(!pts.length)return emptyBox('لا توجد بيانات كافية للرسم بعد.');
+  const W=320,H=150,P=26;const ys=pts.map(p=>p.y);let mn=Math.min(...ys),mx=Math.max(...ys);if(mn===mx){mn-=1;mx+=1}
+  const sx=i=>pts.length===1?W/2:P+(W-2*P)*i/(pts.length-1);const sy=y=>H-P-(H-2*P)*(y-mn)/(mx-mn);
+  const path=pts.map((p,i)=>(i?'L':'M')+sx(i).toFixed(1)+' '+sy(p.y).toFixed(1)).join(' ');
+  const dots=pts.map((p,i)=>`<circle cx="${sx(i).toFixed(1)}" cy="${sy(p.y).toFixed(1)}" r="3.5" class="cd"><title>${esc(p.l||'')}: ${p.y}</title></circle>`).join('');
+  const lab=`<text x="4" y="${P-8}" class="cl">${mx.toFixed(1)}</text><text x="4" y="${H-P+12}" class="cl">${mn.toFixed(1)}</text>`;
+  const xl=pts.length>1?`<text x="${P}" y="${H-4}" class="cl">${esc(pts[0].l||'')}</text><text x="${W-P}" y="${H-4}" class="cl" text-anchor="end">${esc(pts[pts.length-1].l||'')}</text>`:`<text x="${W/2}" y="${H-4}" class="cl" text-anchor="middle">${esc(pts[0].l||'')}</text>`;
+  return `<div class="chart"><div class="ct">${esc(opt.title||'')}${opt.unit?' ('+esc(opt.unit)+')':''}</div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opt.title||'رسم بياني')}"><line x1="${P}" y1="${H-P}" x2="${W-P}" y2="${H-P}" class="ax"/><path d="${path}" class="cp"/>${dots}${lab}${xl}</svg></div>`;
+}
+function render(html,title){app.innerHTML=html;window.scrollTo(0,0);document.title=(title?title+' | ':'')+'Body OS';app.focus&&app.focus({preventScroll:true});
+  document.querySelectorAll('nav.tab a').forEach(a=>{const h=a.getAttribute('href').slice(2).split('/')[0];const cur=(location.hash.slice(2)||'').split('/')[0]||'home';a.classList.toggle('on',(h||'home')===cur||(a.dataset.g||'').split(',').includes(cur))});}
+function back(h,t){return `<a class="back" href="${h}">‹ ${esc(t||'رجوع')}</a>`}
+const NOTE_MED='هذا المحتوى تعليمي عام وليس تشخيصًا أو علاجًا. عند وجود ألم مستمر أو إصابة أو مرض راجع طبيبًا أو مختصًا مؤهلًا.';
+
+/* ===== الرئيسية ===== */
+function streakInfo(){
+  const s=get();const days=new Set(s.logs.map(l=>l.date));const ses=new Set((s.sessions||[]).map(x=>x.date));ses.forEach(d=>days.add(d));
+  let n=0;const d=new Date();
+  for(let i=0;i<400;i++){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    if(days.has(k))n++;else if(i>0)break;d.setDate(d.getDate()-1)}
+  return n;
+}
+function weekStart(dt){const d=new Date(dt);const day=(d.getDay()+1)%7;d.setDate(d.getDate()-day);d.setHours(0,0,0,0);return d}
+function dkey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function weekStats(offset){
+  const s=get();const st=weekStart(new Date());st.setDate(st.getDate()-7*(offset||0));const en=new Date(st);en.setDate(en.getDate()+7);
+  const a=dkey(st),b=dkey(en);const inW=d=>d>=a&&d<b;
+  const logs=s.logs.filter(l=>inW(l.date));
+  const days=new Set(logs.map(l=>l.date));
+  const vol=logs.reduce((t,l)=>t+(num(l.sets)||0)*(num(l.reps)||0)*(num(l.weight)||0),0);
+  const sets=logs.reduce((t,l)=>t+(num(l.sets)||0),0);
+  const rec=s.recovery.filter(r=>inW(r.date));
+  const avg=k=>{const v=rec.map(r=>num(r[k])).filter(x=>x!=null);return v.length?v.reduce((x,y)=>x+y,0)/v.length:null};
+  return {start:a,end:b,days:days.size,sets,vol,entries:logs.length,sleep:avg('sleep'),stress:avg('stress'),fatigue:avg('fatigue'),recN:rec.length,logs};
+}
+function viewHome(){
+  const s=get();const st=streakInfo();const w=weekStats(0);
+  const cont=s.lastLesson&&lessonIndex()[s.lastLesson];
+  const ch=currentChallenge();
+  const progs=s.programs.slice(-1)[0];
+  const rm=reminderDue()?`<div class="card warn-card"><b>تذكير التمرين</b><p>لم تسجّل تمرين اليوم بعد. وقتك المحدد ${esc(s.settings.remindTime)}.</p><a class="btn" href="#/profile/log">سجّل الآن</a></div>`:'';
+  render(`
+  <section class="hero"><div><h1>Body OS</h1><p>أكاديمية الأداء البدني واللياقة: تعلّم، درّب، قِس، تابع.</p></div><div class="streak"><b>${st}</b><span>يوم متتالٍ</span></div></section>
+  ${rm}
+  <div class="grid2">
+   <a class="tile" href="#/academy"><i>📘</i><b>Body Academy</b><span>15 مسارًا تعليميًا</span></a>
+   <a class="tile" href="#/library"><i>🏋️</i><b>مكتبة التمارين</b><span>${allEx().length} تمرينًا بصور</span></a>
+   <a class="tile" href="#/builder"><i>🗓️</i><b>بناء البرنامج</b><span>حسب هدفك وأدواتك</span></a>
+   <a class="tile" href="#/lab"><i>⏱️</i><b>مختبر الاختبارات</b><span>${(window.TESTS||[]).length} اختبارًا</span></a>
+   <a class="tile" href="#/nutrition"><i>🥗</i><b>التغذية الرياضية</b><span>حاسبات ودروس</span></a>
+   <a class="tile" href="#/recovery"><i>🌙</i><b>الاستشفاء والنوم</b><span>سجل يومي</span></a>
+   <a class="tile" href="#/videos"><i>🎬</i><b>مكتبة الفيديو</b><span>روابط تم التحقق منها</span></a>
+   <a class="tile" href="#/profile"><i>👤</i><b>ملف الرياضي</b><span>تطورك ورسومك</span></a>
+  </div>
+  <div class="card"><h3>هذا الأسبوع</h3><div class="stats"><div><b>${w.days}</b><span>أيام تمرين مسجلة</span></div><div><b>${w.sets}</b><span>مجموعات</span></div><div><b>${Math.round(w.vol)}</b><span>حجم (كغ)</span></div></div></div>
+  ${cont?`<div class="card"><h3>أكمل من حيث توقفت</h3><a class="row" href="#/lesson/${esc(cont.l.id)}"><b>${esc(cont.l.t)}</b><span>${esc(cont.t.ar)}</span></a></div>`:''}
+  ${ch?`<div class="card"><h3>تحدي الأسبوع</h3><a class="row" href="#/challenges"><b>${esc(ch.t)}</b><span>${esc(ch.d)}</span></a></div>`:''}
+  ${progs?`<div class="card"><h3>آخر برنامج</h3><a class="row" href="#/program/${esc(progs.id)}"><b>${esc(progs.name)}</b><span>${esc(GOALS[progs.params.goal]||'')}</span></a></div>`:''}
+  <p class="note">${esc(NOTE_MED)}</p>`);
+}
+
+/* ===== البحث ===== */
+function searchAll(q){
+  const res=[];const T=allTracks();
+  T.forEach(t=>{if(matches(t.ar+' '+(t.en||'')+' '+(t.desc||''),q))res.push({k:'مسار',t:t.ar,h:'#/track/'+t.id});
+    t.units.forEach(u=>u.lessons.forEach(l=>{if(matches(l.t+' '+(l.body||'').replace(/<[^>]+>/g,' ')+' '+(l.goals||[]).join(' '),q))res.push({k:'درس',t:l.t,s:t.ar,h:'#/lesson/'+l.id})}))});
+  allEx().forEach(e=>{if(matches(e.ar+' '+e.en+' '+e.m.join(' ')+' '+(e.pat?PAT[e.pat]:''),q))res.push({k:'تمرين',t:e.ar,s:e.en,h:'#/ex/'+e.id})});
+  allGloss().forEach(g=>{if(matches(g[0]+' '+g[1]+' '+g[2],q))res.push({k:'مصطلح',t:g[0]+' ('+g[1]+')',s:g[2],h:'#/glossary?q='+encodeURIComponent(g[0])})});
+  allVideos().forEach(v=>{if(matches((v.title||'')+' '+(v.channel||'')+' '+(v.desc||'')+' '+(v.cat||''),q))res.push({k:'فيديو',t:v.title,s:v.channel,h:'#/videos'})});
+  (window.TESTS||[]).forEach(t=>{if(matches(t.ar+' '+t.en+' '+t.aim,q))res.push({k:'اختبار',t:t.ar,h:'#/test/'+t.id})});
+  return res;
+}
+function viewSearch(q){
+  const r=q?searchAll(q):[];
+  render(`${back('#/','الرئيسية')}<h2>بحث</h2>
+  <form class="sf" id="sf"><input id="sq" type="search" value="${esc(q||'')}" placeholder="ابحث بالعربية: سكوات، سكوات، اكل، نوم…" autocomplete="off"><button class="btn">بحث</button></form>
+  <p class="note">يتجاهل البحث التشكيل والفروق بين (أ إ آ ا) و(ى ي) و(ة ه) و(ؤ ئ).</p>
+  ${q?`<p><b>${r.length}</b> نتيجة</p>`:''}
+  <div class="list">${r.slice(0,80).map(x=>`<a class="row" href="${x.h}"><b>${esc(x.t)}</b><span>${badge(x.k)} ${esc(x.s||'')}</span></a>`).join('')||(q?emptyBox('لا نتائج. جرّب كلمة أقصر أو إملاءً آخر.'):'')}</div>`,'بحث');
+  $('#sf').onsubmit=e=>{e.preventDefault();go('#/search?q='+encodeURIComponent($('#sq').value))};
+}
+
+/* ===== الأكاديمية ===== */
+function doneCount(t){const s=get();let n=0,tot=0;t.units.forEach(u=>u.lessons.forEach(l=>{tot++;if(s.done[l.id])n++}));return [n,tot]}
+function viewAcademy(){
+  const T=allTracks();
+  render(`<h2>Body Academy</h2><p class="note">مسارات من المبتدئ إلى المتقدم. كل درس مكتوب بأسلوبنا، والمراجع المذكورة هي ما رجعنا إليه فعلًا.</p>
+  <div class="list">${T.map(t=>{const [n,tot]=doneCount(t);return `<a class="card track" href="#/track/${esc(t.id)}"><div class="tn">${t.no||''}</div><div><b>${esc(t.ar)}</b> <small>${esc(t.en||'')}</small><p>${esc(t.desc)}</p><div class="pb"><i style="width:${tot?Math.round(100*n/tot):0}%"></i></div><small>${n} من ${tot} دروس ${t.lv?'· '+esc(t.lv):''}</small></div></a>`}).join('')}</div>`,'الأكاديمية');
+}
+function viewTrack(id){
+  const t=allTracks().find(x=>x.id===id);if(!t)return notFound();const s=get();
+  render(`${back('#/academy','المسارات')}<h2>${esc(t.ar)}</h2><p>${esc(t.desc)}</p>
+  ${t.units.map((u,ui)=>{const qd=s.quiz[t.id+':'+ui];return `<div class="card"><h3>الوحدة ${ui+1}: ${esc(u.t)}</h3>
+   <div class="list">${u.lessons.map(l=>`<a class="row" href="#/lesson/${esc(l.id)}"><b>${s.done[l.id]?'✅ ':''}${esc(l.t)}</b><span>${esc((l.goals||[])[0]||'')}</span></a>`).join('')}</div>
+   ${u.quiz&&u.quiz.length?`<a class="btn" href="#/quiz/${esc(t.id)}/${ui}">اختبار الوحدة ${qd!=null?'(آخر نتيجة '+qd+'/'+u.quiz.length+')':''}</a>`:''}</div>`}).join('')}
+  ${t.refs?`<div class="card"><h3>مراجع المسار</h3><ul class="refs">${t.refs.map(r=>`<li>${refHtml(r)}</li>`).join('')}</ul></div>`:''}`,t.ar);
+}
+function refHtml(r){return r.u?`<a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.t)}</a>`:esc(r.t)}
+function viewLesson(id){
+  const ix=lessonIndex()[id];if(!ix)return notFound();const {t,u,l}=ix;const s=get();s.lastLesson=id;save();
+  const flat=[];t.units.forEach(uu=>uu.lessons.forEach(ll=>flat.push(ll)));const i=flat.findIndex(x=>x.id===id);
+  const bm=s.bookmarks.includes(id);
+  render(`${back('#/track/'+t.id,t.ar)}<h2>${esc(l.t)}</h2><p class="meta">${esc(t.ar)} · ${esc(u.t)}</p>
+  ${l.goals?`<div class="card goals"><h4>أهداف الدرس</h4><ul>${l.goals.map(g=>`<li>${esc(g)}</li>`).join('')}</ul></div>`:''}
+  <article class="lesson">${l.body||''}</article>
+  ${l.ex?`<div class="card ex"><h4>مثال تطبيقي</h4><p>${l.ex}</p></div>`:''}
+  ${l.task?`<div class="card ex"><h4>واجب عملي</h4><p>${l.task}</p></div>`:''}
+  ${(l.terms&&l.terms.length)?`<div class="card"><h4>مصطلحات</h4><p>${l.terms.map(x=>`<a class="chip" href="#/glossary?q=${encodeURIComponent(x)}">${esc(x)}</a>`).join(' ')}</p></div>`:''}
+  ${(l.exr&&l.exr.length)?`<div class="card"><h4>تمارين مرتبطة</h4><div class="list">${l.exr.map(i=>exById(i)).filter(Boolean).map(e=>`<a class="row" href="#/ex/${esc(e.id)}"><b>${esc(e.ar)}</b><span>${esc(e.en)}</span></a>`).join('')}</div></div>`:''}
+  ${(l.refs&&l.refs.length)?`<div class="card"><h4>المراجع</h4><ul class="refs">${l.refs.map(r=>`<li>${refHtml(r)}</li>`).join('')}</ul></div>`:'<p class="note">هذا الدرس بلا مراجع خارجية مباشرة: هو شرح عام بأسلوبنا. عند إضافة رقم أو توصية محددة نضع مرجعها.</p>'}
+  <div class="actions"><button class="btn ${s.done[id]?'ghost':''}" id="dn">${s.done[id]?'✅ تم (إلغاء)':'تمّ الدرس'}</button><button class="btn ghost" id="bm">${bm?'★ محفوظ':'☆ احفظ'}</button></div>
+  <div class="pn">${i>0?`<a href="#/lesson/${esc(flat[i-1].id)}">‹ ${esc(flat[i-1].t)}</a>`:'<span></span>'}${i<flat.length-1?`<a href="#/lesson/${esc(flat[i+1].id)}">${esc(flat[i+1].t)} ›</a>`:'<span></span>'}</div>
+  <p class="note">${esc(NOTE_MED)}</p>`,l.t);
+  $('#dn').onclick=()=>{if(s.done[id])delete s.done[id];else{s.done[id]=today();checkAch()}save();viewLesson(id)};
+  $('#bm').onclick=()=>{const k=s.bookmarks.indexOf(id);if(k>=0)s.bookmarks.splice(k,1);else s.bookmarks.push(id);save();viewLesson(id)};
+}
+function viewQuiz(tid,ui){
+  const t=allTracks().find(x=>x.id===tid);const u=t&&t.units[+ui];if(!u||!u.quiz||!u.quiz.length)return notFound();
+  render(`${back('#/track/'+tid,t.ar)}<h2>اختبار: ${esc(u.t)}</h2><form id="qf">${u.quiz.map((q,i)=>`<div class="card q"><p><b>${i+1}. ${esc(q.q)}</b></p>${q.o.map((o,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}"> ${esc(o)}</label>`).join('')}<div class="why" id="w${i}"></div></div>`).join('')}<button class="btn">صحّح</button></form><div id="qr"></div>`,'اختبار');
+  $('#qf').onsubmit=e=>{e.preventDefault();let sc=0;u.quiz.forEach((q,i)=>{const v=document.querySelector(`input[name=q${i}]:checked`);const ok=v&&+v.value===q.a;if(ok)sc++;$('#w'+i).innerHTML=`<b class="${ok?'ok':'bad'}">${ok?'صحيح':'غير صحيح'}</b> ${esc(q.a===undefined?'':'الإجابة: '+q.o[q.a])}. ${esc(q.why||'')}`});
+    const s=get();s.quiz[tid+':'+ui]=sc;save();checkAch();$('#qr').innerHTML=`<div class="card"><h3>نتيجتك ${sc} من ${u.quiz.length}</h3></div>`;$('#qr').scrollIntoView()};
+}
+
+/* ===== مكتبة التمارين ===== */
+const F={q:'',cat:'',pat:'',eq:'',lv:'',ab:'',ty:'',co:''};
+function viewLibrary(){
+  const sel=(k,o,all)=>`<select data-f="${k}"><option value="">${all}</option>${Object.keys(o).map(x=>`<option value="${x}" ${F[k]==x?'selected':''}>${esc(o[x])}</option>`).join('')}</select>`;
+  render(`<h2>مكتبة التمارين</h2>
+  <input id="lq" type="search" value="${esc(F.q)}" placeholder="ابحث عن تمرين أو عضلة…">
+  <div class="filters">${sel('cat',CAT,'كل المناطق')}${sel('pat',PAT,'كل أنماط الحركة')}${sel('eq',EQ,'كل الأدوات')}${sel('lv',LV,'كل المستويات')}${sel('ab',ABIL,'كل القدرات')}${sel('ty',TYPE,'كل الأنواع')}
+  <select data-f="co"><option value="">كل أنواع الانقباض</option>${[...new Set(allEx().map(e=>e.co))].sort().map(c=>`<option ${F.co==c?'selected':''}>${esc(c)}</option>`).join('')}</select></div>
+  <div id="lr"></div>`,'المكتبة');
+  const run=()=>{
+    const L=allEx().filter(e=>(!F.q||matches(e.ar+' '+e.en+' '+e.m.join(' ')+' '+(PAT[e.pat]||''),F.q))&&(!F.cat||e.cat===F.cat)&&(!F.pat||e.pat===F.pat)&&(!F.eq||(e.eq||[]).includes(F.eq))&&(!F.lv||String(e.lv)===F.lv)&&(!F.ab||(e.ab||[]).includes(F.ab))&&(!F.ty||e.ty===F.ty)&&(!F.co||e.co===F.co));
+    $('#lr').innerHTML=`<p><b>${L.length}</b> تمرين ${Object.values(F).some(Boolean)?'<button class="lnk" id="clr">مسح الفلاتر</button>':''}</p><div class="exgrid">${L.map(e=>`<a class="excard" href="#/ex/${esc(e.id)}"><img loading="lazy" src="${imgOf(e,0)}" alt="${esc(e.ar)}"><b>${esc(e.ar)}</b><small>${esc(e.en)}</small><span>${badge(LV[e.lv]||'')} ${badge(CAT[e.cat]||'')}</span></a>`).join('')||emptyBox('لا توجد تمارين بهذه الفلاتر.')}</div>`;
+    const c=$('#clr');if(c)c.onclick=()=>{Object.keys(F).forEach(k=>F[k]='');viewLibrary()};
+  };
+  $('#lq').oninput=e=>{F.q=e.target.value;run()};
+  document.querySelectorAll('.filters select').forEach(s=>s.onchange=e=>{F[e.target.dataset.f]=e.target.value;run()});
+  run();
+}
+function repsFor(e,goal){
+  const t=e.timed;
+  const G={strength:t?'3×20–30 ث':'4×4–6',hypertrophy:t?'3×30–45 ث':'3–4×8–12',endurance:t?'3×45–60 ث':'2–3×15–20',speed:t?'—':'4–6×3–5 (راحة كاملة)',agility:t?'4–6×10–15 ث':'3×6–8',mobility:'2–3×30–45 ث',fitness:t?'3×30 ث':'3×10–12',performance:t?'3×30 ث':'3–5×3–6',ret:t?'2×15–20 ث':'2×10–12 خفيف'};
+  return G[goal]||'';
+}
+function viewEx(id){
+  const e=exById(id);if(!e)return notFound();const s=get();
+  const rel=allEx().filter(x=>x.id!==e.id&&x.pat===e.pat).slice(0,4);
+  render(`${back('#/library','المكتبة')}<h2>${esc(e.ar)}</h2><p class="meta">${esc(e.en)}</p>
+  <div class="imgs">${[0,1].map(i=>`<figure><img src="${imgOf(e,i)}" alt="${esc(e.ar)} ${i?'الوضع النهائي':'وضع البداية'}"><figcaption>${i?'الوضع الآخر':'وضع البداية'}</figcaption></figure>`).join('')}</div>
+  <p class="note">الصور لنفس التمرين من قاعدة free-exercise-db (ترخيص Unlicense، ملكية عامة).</p>
+  <div class="card"><div class="kv"><span>المنطقة</span><b>${esc(CAT[e.cat]||'')}</b><span>نمط الحركة</span><b>${esc(PAT[e.pat]||'')}</b><span>المستوى</span><b>${esc(LV[e.lv]||'')}</b><span>نوع الانقباض</span><b>${esc(e.co||'')}</b><span>القدرات</span><b>${esc((e.ab||[]).map(a=>ABIL[a]).join('، '))}</b><span>الأدوات</span><b>${esc((e.eq||[]).map(a=>EQ[a]).join(' أو '))}</b><span>النوع</span><b>${esc(TYPE[e.ty]||'')}</b></div></div>
+  <div class="card"><h4>العضلات العاملة</h4><p>${e.m.map(x=>`<span class="chip">${esc(x)}</span>`).join(' ')}</p></div>
+  <div class="card"><h4>وضع البداية</h4><p>${esc(e.start)}</p></div>
+  <div class="card"><h4>خطوات الأداء</h4><ol>${e.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>
+  <div class="card"><h4>التنفس الصحيح</h4><p>${esc(e.br)}</p></div>
+  <div class="card"><h4>الأخطاء الشائعة وتصحيحها</h4>${e.mk.map(m=>`<p><b>✗ ${esc(m[0])}</b><br>✓ ${esc(m[1])}</p>`).join('')}</div>
+  <div class="card"><h4>المجموعات والتكرارات المقترحة حسب الهدف</h4><table class="t"><tr><th>الهدف</th><th>الجرعة</th></tr>${['strength','hypertrophy','endurance','fitness','performance','ret'].filter(g=>repsFor(e,g)&&repsFor(e,g)!=='—').map(g=>`<tr><td>${GOALS[g]}</td><td>${esc(repsFor(e,g))}</td></tr>`).join('')}</table><p class="note">الجرعات إرشادية عامة وتتعدل بمستواك وتحملك.</p></div>
+  <div class="card"><h4>التدرج</h4><p>${e.ea?`أسهل: <a href="#/ex/${esc(e.ea)}">${esc((exById(e.ea)||{}).ar||'')}</a>`:(e.lv===1?'هذه أبسط نسخة في المكتبة (مستوى مبتدئ تمامًا).':'لا توجد نسخة أسهل في المكتبة.')}<br>${e.ha?`أصعب: <a href="#/ex/${esc(e.ha)}">${esc((exById(e.ha)||{}).ar||'')}</a>`:'لا توجد نسخة أصعب في المكتبة.'}</p></div>
+  ${e.w?`<div class="card warn-card"><h4>تحذيرات واحتياطات</h4><p>${esc(e.w)}</p></div>`:''}
+  ${rel.length?`<div class="card"><h4>تمارين مشابهة</h4><div class="list">${rel.map(x=>`<a class="row" href="#/ex/${esc(x.id)}"><b>${esc(x.ar)}</b><span>${esc(x.en)}</span></a>`).join('')}</div></div>`:''}
+  ${e.demo?'':''}`,e.ar);
+}
+
+/* ===== بناء البرامج ===== */
+const SCHEME={
+ strength:{sets:'4',reps:'4–6',rest:'2–3 د',int:'80–88% من 1RM (RPE 7–8)',acc:{sets:'3',reps:'8–10',rest:'90 ث'}},
+ hypertrophy:{sets:'3–4',reps:'8–12',rest:'60–90 ث',int:'65–75% من 1RM (قبل الفشل بـ 1–3 تكرارات)',acc:{sets:'3',reps:'10–15',rest:'60 ث'}},
+ endurance:{sets:'2–3',reps:'15–20',rest:'30–45 ث',int:'خفيفة إلى متوسطة (RPE 6–7)',acc:{sets:'2',reps:'15–20',rest:'30 ث'}},
+ fitness:{sets:'3',reps:'10–12',rest:'60 ث',int:'متوسطة (RPE 6–7)',acc:{sets:'2–3',reps:'12–15',rest:'45–60 ث'}},
+ performance:{sets:'3–4',reps:'3–6',rest:'2–3 د',int:'متوسطة-عالية مع سرعة حركة جيدة (RPE 7)',acc:{sets:'3',reps:'8',rest:'90 ث'}},
+ speed:{sets:'4–6',reps:'3–5 (أو مسافة 20–30 م)',rest:'راحة كاملة 90–150 ث',int:'أقصى سرعة بجودة عالية، توقف عند هبوط السرعة',acc:{sets:'3',reps:'6–8',rest:'90 ث'}},
+ agility:{sets:'4–6',reps:'10–15 ث لكل جولة',rest:'45–60 ث',int:'عالية مع تحكم بتغيير الاتجاه',acc:{sets:'3',reps:'8',rest:'60 ث'}},
+ mobility:{sets:'2–3',reps:'30–45 ث',rest:'15–30 ث',int:'مدى مريح بلا ألم',acc:{sets:'2',reps:'30 ث',rest:'15 ث'}},
+ ret:{sets:'2',reps:'10–12',rest:'60–90 ث',int:'خفيفة (RPE 5–6)، تدرج بطيء',acc:{sets:'2',reps:'10–12',rest:'60 ث'}}
+};
+const SLOTS={
+ full:['squat','hinge','push_h','pull_h','push_v','core'],
+ upper:['push_h','pull_h','push_v','pull_v','delt','arms','core'],
+ lower:['squat','hinge','lunge','bridge','calf','core'],
+ push:['push_h','push_v','delt','arms','core'],
+ pull:['pull_v','pull_h','arms','core'],
+ legs:['squat','hinge','lunge','bridge','calf','core'],
+ speedA:['speed','plyo','squat','hinge','core'],
+ agilA:['plyo','speed','lunge','bridge','core'],
+ endA:['cardio','squat','push_h','pull_h','lunge','core'],
+ mobA:['mobility','stretch']
+};
+function daysPlan(d,goal){
+  if(goal==='speed')return Array.from({length:d},(_,i)=>i%2?'agilA':'speedA');
+  if(goal==='agility')return Array.from({length:d},(_,i)=>i%2?'speedA':'agilA');
+  if(goal==='endurance')return Array.from({length:d},(_,i)=>i%2?'full':'endA');
+  if(goal==='mobility')return Array.from({length:d},()=>'mobA');
+  if(d<=3)return Array.from({length:d},()=> 'full');
+  if(d===4)return ['upper','lower','upper','lower'];
+  if(d===5)return ['upper','lower','full','upper','lower'];
+  return ['push','pull','legs','push','pull','legs'];
+}
+const DAYNAME={full:'جسم كامل',upper:'الجزء العلوي',lower:'الجزء السفلي',push:'دفع',pull:'سحب',legs:'الأرجل',speedA:'سرعة وقدرة',agilA:'رشاقة وتغيير اتجاه',endA:'تحمل ودارات',mobA:'مرونة وحركة'};
+function pickPool(p,ctx){
+  const L=ctx.maxLv;
+  return allEx().filter(e=>e.pat===p&&e.ty!=='cooldown'&&(p==='mobility'||p==='stretch'||p==='cardio'||p==='speed'||p==='plyo'||(e.ty==='main'))&&(e.lv||1)<=L&&((e.eq||[]).includes('bw')||(e.eq||[]).some(x=>ctx.eq.includes(x))));
+}
+function buildProgram(par){
+  const g=par.goal;const sc=SCHEME[g]||SCHEME.fitness;const maxLv=par.level==='beg'?1:2;
+  const ctx={eq:par.eq,maxLv};const plan=daysPlan(par.days,g==='ret'||g==='fitness'||g==='performance'?(par.days>3?(par.days===4?'':''):'full')&&null:g)||[];
+  let kinds=daysPlan(par.days,g);
+  const warmPool=allEx().filter(e=>e.ty==='warmup');const coolPool=allEx().filter(e=>e.ty==='cooldown');
+  const used={};const days=kinds.map((k,di)=>{
+    const slots=SLOTS[k]||SLOTS.full;const main=[];const budget=par.time>=75?9:par.time>=60?7:par.time>=45?6:par.time>=30?4:3;
+    let arms=0;
+    for(const p of slots){
+      if(main.length>=budget)break;
+      let pool=pickPool(p,ctx);
+      if(!pool.length)continue;
+      if(g==='strength'||g==='performance')pool=pool.sort((a,b)=>((b.ab||[]).includes('strength')?1:0)-((a.ab||[]).includes('strength')?1:0));
+      if(g==='hypertrophy')pool=pool.sort((a,b)=>((b.ab||[]).includes('hypertrophy')?1:0)-((a.ab||[]).includes('hypertrophy')?1:0));
+      const fresh=pool.filter(e=>!(used[e.id]>=1));const arr=fresh.length?fresh:pool;
+      const e=arr[(di+(p==='arms'?arms++:0))%arr.length];used[e.id]=(used[e.id]||0)+1;
+      const isMainLift=['squat','hinge','push_h','push_v','pull_h','pull_v'].includes(p)&&main.filter(m=>!m.acc).length<2;
+      const dose=(isMainLift||g==='speed'||g==='agility'||g==='mobility')?sc:Object.assign({},sc,sc.acc);
+      let reps=dose.reps,sets=dose.sets;if(e.timed&&g!=='mobility'){reps=g==='strength'?'20–30 ث':g==='endurance'?'45–60 ث':'30–45 ث'}
+      if(p==='cardio'||(e.pat==='cardio'&&e.timed)){sets='1';reps=g==='endurance'?'15–25 د بشدة مريحة':'10–15 د';}
+      main.push({ex:e.id,sets,reps,rest:dose.rest,int:(isMainLift||g==='speed')?sc.int:'',acc:!isMainLift,note:''});
+    }
+    const wu=[];for(let i=0;i<3;i++){const e=warmPool[(di*2+i)%warmPool.length];if(e)wu.push({ex:e.id,sets:'1–2',reps:e.timed?'30–45 ث':'8–10',rest:'—'})}
+    const cd=[];for(let i=0;i<3;i++){const e=coolPool[(di+i)%coolPool.length];if(e)cd.push({ex:e.id,sets:'1–2',reps:'30 ث',rest:'—'})}
+    return {kind:k,name:'اليوم '+(di+1)+': '+DAYNAME[k],aim:aimFor(k,g),warm:wu,main,cool:cd};
+  });
+  const prog=[
+   ['الأسبوع 1','أسلوب سليم أولًا. اختر أوزانًا تترك لك 2–3 تكرارات احتياطية.'],
+   ['الأسبوع 2','زد تكرارًا أو اثنين في كل مجموعة، أو 2.5–5% من الوزن إذا أكملت المدى العلوي بسهولة.'],
+   ['الأسبوع 3','زد مجموعة في التمارين الرئيسية أو زد الوزن قليلًا. اقترب من الفشل بحذر.'],
+   ['الأسبوع 4 (تخفيف)','قلل الحجم نحو 40% (نصف المجموعات تقريبًا) واحتفظ بالأسلوب. ثم أعد الاختبارات القياسية.']
+  ];
+  const pf=par.age!=null&&par.age<18?'أقل من 18: ركّز على التعلم والتقنية وتجنب أقصى الأوزان، وبإشراف مدرب مؤهل إن أمكن.':'';
+  const rf=g==='ret'?'العودة بعد إصابة أو توقف طويل: هذا البرنامج لا يحل محل تقييم الطبيب أو أخصائي العلاج الطبيعي. توقف عند أي ألم حاد أو متزايد.':'';
+  return {id:uid(),name:par.name||(GOALS[g]+' · '+par.days+' أيام'),params:par,days,progress:prog,notes:[pf,rf].filter(Boolean),created:today()};
+}
+function aimFor(k,g){
+  const m={strength:'رفع القوة بتمارين مركبة وحمل أعلى',hypertrophy:'حجم عضلي كافٍ بتكرارات متوسطة',endurance:'رفع التحمل العضلي والهوائي',speed:'جودة سرعة وقدرة، راحة كاملة',agility:'تغيير الاتجاه والتحكم',mobility:'مدى حركة وتحكم',fitness:'لياقة عامة متوازنة',performance:'قوة وقدرة لدعم رياضتك',ret:'عودة تدريجية وخفيفة'};
+  return m[g]||'';
+}
+function viewBuilder(){
+  const p=get().profile;
+  render(`<h2>بناء البرنامج التدريبي</h2><p class="note">أدخل بياناتك. يبني التطبيق برنامجًا من مكتبة التمارين الموجودة حسب أدواتك ومستواك، وتعدّله بعد ذلك.</p>
+  <form class="card form" id="bf">
+  <label>اسم البرنامج (اختياري)<input name="name"></label>
+  <label>الهدف<select name="goal">${Object.keys(GOALS).map(g=>`<option value="${g}">${GOALS[g]}</option>`).join('')}</select></label>
+  <label>العمر<input name="age" type="number" min="10" max="90" value="${esc(p.age||'')}"></label>
+  <label>الجنس (للحسابات فقط)<select name="sex"><option value="m" ${p.sex==='m'?'selected':''}>ذكر</option><option value="f" ${p.sex==='f'?'selected':''}>أنثى</option></select></label>
+  <label>الوزن (كغ)<input name="kg" type="number" step="0.1" value="${esc(p.kg||'')}"></label>
+  <label>الطول (سم)<input name="cm" type="number" step="0.1" value="${esc(p.cm||'')}"></label>
+  <label>مستوى التدريب<select name="level"><option value="beg">مبتدئ</option><option value="int">متوسط</option></select></label>
+  <label>أيام التدريب في الأسبوع<select name="days">${[2,3,4,5,6].map(d=>`<option ${d===3?'selected':''}>${d}</option>`).join('')}</select></label>
+  <label>الوقت المتاح للحصة (دقيقة)<select name="time">${[30,45,60,75,90].map(d=>`<option ${d===60?'selected':''}>${d}</option>`).join('')}</select></label>
+  <label>الرياضة (اختياري)<input name="sport" placeholder="كرة قدم، سباحة…"></label>
+  <fieldset><legend>الأدوات المتاحة</legend>${Object.keys(EQ).filter(k=>k!=='bw').map(k=>`<label class="inl"><input type="checkbox" name="eq" value="${k}"> ${EQ[k]}</label>`).join('')}<p class="note">وزن الجسم متاح دائمًا.</p></fieldset>
+  <label>قيود بدنية تحددها أنت (اختياري)<textarea name="lim" placeholder="مثال: ألم قديم بالكتف، تجنب القفز…"></textarea></label>
+  <button class="btn">ابنِ البرنامج</button></form>
+  <div class="list">${get().programs.map(pr=>`<a class="row" href="#/program/${esc(pr.id)}"><b>${esc(pr.name)}</b><span>${esc(GOALS[pr.params.goal])} · ${fmtD(pr.created)}</span></a>`).join('')}</div>`,'بناء البرنامج');
+  $('#bf').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const par={name:f.get('name'),goal:f.get('goal'),age:num(f.get('age')),sex:f.get('sex'),kg:num(f.get('kg')),cm:num(f.get('cm')),level:f.get('level'),days:+f.get('days'),time:+f.get('time'),sport:f.get('sport'),eq:f.getAll('eq'),lim:f.get('lim')};
+    const pr=buildProgram(par);const s=get();s.programs.push(pr);Object.assign(s.profile,{age:par.age,sex:par.sex,kg:par.kg,cm:par.cm});save();go('#/program/'+pr.id)};
+}
+function itemRow(it,di,sec,ii,edit){
+  const e=exById(it.ex);if(!e)return '';
+  return `<tr><td><a href="#/ex/${esc(e.id)}">${esc(e.ar)}</a><br><small>${esc(e.en)}</small></td><td>${edit?`<input class="mi" data-d="${di}" data-s="${sec}" data-i="${ii}" data-k="sets" value="${esc(it.sets)}">`:esc(it.sets)}</td><td>${edit?`<input class="mi" data-d="${di}" data-s="${sec}" data-i="${ii}" data-k="reps" value="${esc(it.reps)}">`:esc(it.reps)}</td><td>${esc(it.rest||'')}</td>${edit?`<td><button class="lnk" data-sw="${di}|${sec}|${ii}">بدّل</button> <button class="lnk" data-rm="${di}|${sec}|${ii}">حذف</button></td>`:''}</tr>`;
+}
+function viewProgram(id,edit){
+  const s=get();const p=s.programs.find(x=>x.id===id);if(!p)return notFound();
+  render(`${back('#/builder','البرامج')}<h2>${esc(p.name)}</h2><p class="meta">${esc(GOALS[p.params.goal])} · ${p.params.days} أيام · ${p.params.time} دقيقة · ${p.params.level==='beg'?'مبتدئ':'متوسط'}</p>
+  ${p.notes.map(n=>`<div class="card warn-card">${esc(n)}</div>`).join('')}
+  <div class="actions noprint"><button class="btn ghost" id="ed">${edit?'إنهاء التعديل':'تعديل'}</button><button class="btn ghost" id="pr">طباعة / PDF</button><button class="btn ghost" id="csv">تصدير جدول (Excel/CSV)</button><button class="btn ghost" id="js">تصدير JSON</button><button class="btn ghost" id="dl">حذف</button></div>
+  ${edit?`<div class="card noprint"><label>اسم البرنامج<input id="pn" value="${esc(p.name)}"></label></div>`:''}
+  ${p.days.map((d,di)=>`<div class="card"><h3>${esc(d.name)}</h3><p class="meta">${esc(d.aim)}</p>
+   ${['warm','main','cool'].map(sec=>`<h4>${{warm:'الإحماء',main:'الجزء الرئيسي',cool:'التهدئة'}[sec]}</h4><table class="t"><tr><th>التمرين</th><th>مجموعات</th><th>تكرار/زمن</th><th>راحة</th>${edit?'<th></th>':''}</tr>${d[sec].map((it,ii)=>itemRow(it,di,sec,ii,edit)).join('')||'<tr><td colspan="5">لا توجد تمارين متاحة بأدواتك لهذا القسم.</td></tr>'}</table>${sec==='main'&&d.main[0]&&d.main[0].int?`<p class="note">الشدة المقترحة للتمارين الأساسية: ${esc(d.main.find(x=>x.int).int)}</p>`:''}`).join('')}</div>`).join('')}
+  <div class="card"><h3>التدرج الأسبوعي (4 أسابيع)</h3>${p.progress.map(x=>`<p><b>${esc(x[0])}:</b> ${esc(x[1])}</p>`).join('')}<h4>طريقة تقييم التقدم</h4><p>سجّل تمارينك في ملف الرياضي، وأعد اختبارًا واحدًا على الأقل من مختبر الاختبارات كل 4 أسابيع، وقارن بنتيجتك السابقة. إذا تراجع الأداء مع تعب شديد وقلة نوم أسبوعين فزِد الراحة.</p></div>
+  <p class="note">البرنامج تعليمي إرشادي مبني على قواعد عامة، وليس وصفة شخصية من مختص. ${esc(NOTE_MED)}</p>`,p.name);
+  $('#ed').onclick=()=>viewProgram(id,!edit);
+  $('#pr').onclick=()=>window.print();
+  $('#js').onclick=()=>dl(p.name+'.json',JSON.stringify(p,null,1),'application/json');
+  $('#csv').onclick=()=>{const rows=[['اليوم','القسم','التمرين','English','مجموعات','تكرار/زمن','راحة']];p.days.forEach(d=>['warm','main','cool'].forEach(sec=>d[sec].forEach(it=>{const e=exById(it.ex)||{};rows.push([d.name,{warm:'إحماء',main:'رئيسي',cool:'تهدئة'}[sec],e.ar,e.en,it.sets,it.reps,it.rest])})));
+    dl(p.name+'.csv','\ufeff'+rows.map(r=>r.map(c=>'"'+String(c==null?'':c).replace(/"/g,'""')+'"').join(',')).join('\r\n'),'text/csv')};
+  $('#dl').onclick=()=>{if(confirm('حذف هذا البرنامج؟')){s.programs=s.programs.filter(x=>x.id!==id);save();go('#/builder')}};
+  if(edit){
+    $('#pn').onchange=e=>{p.name=e.target.value;save()};
+    document.querySelectorAll('.mi').forEach(i=>i.onchange=e=>{const d=e.target.dataset;p.days[+d.d][d.s][+d.i][d.k]=e.target.value;save()});
+    document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const [d,sc,i]=b.dataset.rm.split('|');p.days[+d][sc].splice(+i,1);save();viewProgram(id,true)});
+    document.querySelectorAll('[data-sw]').forEach(b=>b.onclick=()=>{const [d,sc,i]=b.dataset.sw.split('|');const it=p.days[+d][sc][+i];const e=exById(it.ex);const opts=allEx().filter(x=>x.pat===e.pat&&x.id!==e.id&&x.ty===e.ty&&(x.eq.includes('bw')||x.eq.some(q=>p.params.eq.includes(q))));
+      if(!opts.length){toast('لا بدائل متاحة بأدواتك');return}
+      const n=prompt('اختر رقم البديل:\n'+opts.map((o,k)=>(k+1)+') '+o.ar).join('\n'));const k=parseInt(n,10)-1;if(opts[k]){it.ex=opts[k].id;save();viewProgram(id,true)}});
+  }
+}
+function dl(name,txt,type){const b=new Blob([txt],{type:type+';charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name.replace(/[\\/:*?"<>|]/g,'_');document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('تم تجهيز الملف: '+name)}
+
+/* ===== مختبر الاختبارات ===== */
+function viewLab(){
+  const s=get();
+  render(`<h2>مختبر الاختبارات والقياسات</h2><p class="note">لا تحدد نتيجة واحدة حالتك الصحية. المقارنة المفيدة هي مع نتائجك السابقة في نفس الظروف.</p>
+  <div class="list">${(window.TESTS||[]).map(t=>{const rs=s.tests.filter(r=>r.test===t.id).sort((a,b)=>a.date<b.date?-1:1);const last=rs[rs.length-1];return `<a class="row" href="#/test/${t.id}"><b>${esc(t.ar)}</b><span>${esc(t.en)} · ${last?'آخر نتيجة: '+esc(last.disp||last.value)+' '+esc(t.unit.split(' ')[0])+' ('+fmtD(last.date)+')':'لا نتائج بعد'}</span></a>`}).join('')}</div>`,'المختبر');
+}
+function trend(t,rs){
+  if(rs.length<2||!t.better)return '';const a=rs[rs.length-2].value,b=rs[rs.length-1].value;if(a==null||b==null)return '';
+  const d=b-a;const pc=a?Math.round(100*d/Math.abs(a)):0;const good=t.better==='high'?d>0:d<0;
+  if(d===0)return '<p class="ok">لا تغيّر عن النتيجة السابقة.</p>';
+  return `<p class="${good?'ok':'bad'}">مقارنة بآخر نتيجة: ${d>0?'+':''}${d.toFixed(2).replace(/\.?0+$/,'')} (${pc>0?'+':''}${pc}%) ${good?'تحسن':'تراجع'}.</p>`;
+}
+function viewTest(id){
+  const t=(window.TESTS||[]).find(x=>x.id===id);if(!t)return notFound();const s=get();
+  const rs=s.tests.filter(r=>r.test===id).sort((a,b)=>a.date<b.date?-1:1);const p=s.profile;
+  let input='';
+  if(t.kind==='hw')input=`<label>الطول (سم)<input name="cm" type="number" step="0.1" value="${esc(p.cm||'')}"></label><label>الوزن (كغ)<input name="kg" type="number" step="0.1" value="${esc(p.kg||'')}"></label>`;
+  else if(t.kind==='bmi')input=`<label>الطول (سم)<input name="cm" type="number" step="0.1" value="${esc(p.cm||'')}"></label><label>الوزن (كغ)<input name="kg" type="number" step="0.1" value="${esc(p.kg||'')}"></label><label>العمر<input name="age" type="number" value="${esc(p.age||'')}"></label>`;
+  else if(t.kind==='girth')input=['الخصر','الصدر','الذراع','الفخذ','الورك','الرقبة'].map((n,i)=>`<label>${n} (سم)<input name="g${i}" type="number" step="0.1"></label>`).join('');
+  else if(t.kind==='onerm')input=`<label>الوزن المرفوع (كغ)<input name="w" type="number" step="0.5" required></label><label>عدد التكرارات (1–10)<input name="r" type="number" min="1" max="10" required></label><label>التمرين<input name="n" placeholder="مثال: سكوات"></label>`;
+  else if(t.kind==='cooper')input=`<label>المسافة في 12 دقيقة (متر)<input name="v" type="number" required></label>`;
+  else input=`<label>النتيجة (${esc(t.unit)})<input name="v" type="number" step="0.01" required></label>`;
+  const prevRows=rs.slice().reverse().map(r=>`<tr><td>${fmtD(r.date)} ${demoTag(r)}</td><td>${esc(r.disp||r.value)}</td><td>${esc(r.note||'')}</td><td><button class="lnk" data-del="${r.id}">حذف</button></td></tr>`).join('');
+  render(`${back('#/lab','المختبر')}<h2>${esc(t.ar)}</h2><p class="meta">${esc(t.en)}</p>
+  <div class="card"><h4>الهدف</h4><p>${esc(t.aim)}</p><h4>الأدوات</h4><p>${esc(t.equip)}</p><h4>التنفيذ خطوة بخطوة</h4><ol>${t.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><h4>شروط الاختبار</h4><p>${esc(t.cond)}</p><h4>التفسير</h4><p>${esc(t.interp)}</p><h4>حدود الاختبار</h4><p>${esc(t.limits)}</p>${t.src?`<h4>المصدر</h4><ul class="refs">${t.src.map(r=>`<li>${refHtml(r)}</li>`).join('')}</ul>`:''}</div>
+  <form class="card form" id="tf"><h4>سجّل نتيجة</h4><label>التاريخ<input name="date" type="date" value="${today()}"></label>${input}<label>ملاحظة<input name="note"></label><button class="btn">احفظ وفسّر</button><div id="tr"></div></form>
+  ${rs.length?chart(rs.map(r=>({y:r.value,l:fmtD(r.date)})),{title:t.ar,unit:t.unit.split(' ')[0]})+trend(t,rs):''}
+  ${rs.length?`<div class="card"><table class="t"><tr><th>التاريخ</th><th>النتيجة</th><th>ملاحظة</th><th></th></tr>${prevRows}</table></div>`:''}
+  <p class="note">النتيجة ليست تشخيصًا طبيًا ولا تقييمًا شاملًا للصحة. ${esc(t.limits)}</p>`,t.ar);
+  $('#tf').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const rec={id:uid(),test:id,date:f.get('date')||today(),note:f.get('note')};let msg='';
+    if(t.kind==='hw'){const cm=num(f.get('cm')),kg=num(f.get('kg'));if(!cm||!kg){toast('أدخل الطول والوزن');return}rec.value=kg;rec.disp=kg+' كغ / '+cm+' سم';rec.extra={cm,kg};Object.assign(s.profile,{cm,kg});s.measures.push({id:uid(),date:rec.date,kg,cm});msg=`تم الحفظ. BMI = ${C.bmi(kg,cm).toFixed(1)}`}
+    else if(t.kind==='bmi'){const cm=num(f.get('cm')),kg=num(f.get('kg')),age=num(f.get('age'));if(!cm||!kg){toast('أدخل الطول والوزن');return}const b=C.bmi(kg,cm);rec.value=+b.toFixed(1);rec.disp=b.toFixed(1);msg=`BMI = ${b.toFixed(1)}. ${C.bmiCat(b,age)}. هذا رقم إرشادي ولا يميز بين العضل والدهون.`}
+    else if(t.kind==='girth'){const g=['الخصر','الصدر','الذراع','الفخذ','الورك','الرقبة'];const vals=g.map((n,i)=>[n,num(f.get('g'+i))]).filter(x=>x[1]!=null);if(!vals.length){toast('أدخل قياسًا واحدًا على الأقل');return}rec.value=vals[0][1];rec.disp=vals.map(x=>x[0]+' '+x[1]).join('، ');rec.extra=Object.fromEntries(vals);
+      const w=num(f.get('g0')),cm=s.profile.cm;msg='تم الحفظ.';if(w&&cm)msg+=` نسبة الخصر للطول = ${(w/cm).toFixed(2)} (ارتباطها أقل من 0.5 يُستخدم كمؤشر عام شائع، وهو غير تشخيصي).`}
+    else if(t.kind==='onerm'){const w=num(f.get('w')),r=num(f.get('r'));if(!w||!r||r<1||r>10){toast('أدخل وزنًا وتكرارات بين 1 و10');return}const e1=C.epley(w,r),b1=C.brzycki(w,r);rec.value=+((e1+b1)/2).toFixed(1);rec.disp=`${rec.value} كغ (من ${w}×${r})`;rec.note=(f.get('n')||'')+(rec.note?' '+rec.note:'');msg=`تقدير 1RM: Epley ${e1.toFixed(1)} كغ، Brzycki ${b1.toFixed(1)} كغ، المتوسط ${rec.value} كغ. استخدم 70–85% منه لتدريب القوة والتضخم.`}
+    else if(t.kind==='cooper'){const v=num(f.get('v'));if(!v){toast('أدخل المسافة');return}const vo=22.351*(v/1000)-11.288;rec.value=v;rec.disp=v+' م';msg=`VO2max المقدّر ≈ ${vo.toFixed(1)} مل/كغ/د (معادلة كوبر). تقدير فقط.`}
+    else{const v=num(f.get('v'));if(v==null){toast('أدخل رقمًا');return}rec.value=v;rec.disp=v+' '+t.unit;const prev=rs[rs.length-1];msg='تم الحفظ.'+(prev?' نتيجتك السابقة: '+prev.disp+'.':' هذه نتيجتك الأولى: ستكون خط الأساس للمقارنة.')}
+    s.tests.push(rec);save();checkAch();viewTest(id);toast(msg.slice(0,120));setTimeout(()=>{const r=$('#tr');if(r)r.innerHTML='<p class="ok">'+esc(msg)+'</p>'},50)};
+  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{s.tests=s.tests.filter(r=>r.id!==b.dataset.del);save();viewTest(id)});
+}
+
+/* ===== ملف الرياضي ===== */
+function viewProfile(sub){
+  const s=get();const p=s.profile;const ws=weekStats(0),pw=weekStats(1);
+  const tabs=[['','نظرة عامة'],['log','سجل التمارين'],['body','القياسات'],['reports','التقارير'],['data','نسخ احتياطي']];
+  const nav=`<div class="tabs">${tabs.map(t=>`<a href="#/profile/${t[0]}" class="${(sub||'')===t[0]?'on':''}">${t[1]}</a>`).join('')}</div>`;
+  let body='';
+  if(!sub){
+    const mp=s.measures.slice().sort((a,b)=>a.date<b.date?-1:1);
+    body=`<form class="card form" id="pf"><h4>البيانات الأساسية</h4><label>الاسم<input name="name" value="${esc(p.name||'')}"></label><label>العمر<input name="age" type="number" value="${esc(p.age||'')}"></label><label>الجنس<select name="sex"><option value="m" ${p.sex!=='f'?'selected':''}>ذكر</option><option value="f" ${p.sex==='f'?'selected':''}>أنثى</option></select></label><label>الطول (سم)<input name="cm" type="number" step="0.1" value="${esc(p.cm||'')}"></label><label>الوزن (كغ)<input name="kg" type="number" step="0.1" value="${esc(p.kg||'')}"></label><label>الهدف<select name="goal"><option value="">—</option>${Object.keys(GOALS).map(g=>`<option value="${g}" ${p.goal===g?'selected':''}>${GOALS[g]}</option>`).join('')}</select></label><label>الرياضة<input name="sport" value="${esc(p.sport||'')}"></label><label>ملاحظات<textarea name="notes">${esc(p.notes||'')}</textarea></label><button class="btn">احفظ</button></form>
+    <div class="card"><h4>الالتزام</h4><div class="stats"><div><b>${streakInfo()}</b><span>أيام متتالية</span></div><div><b>${ws.days}</b><span>هذا الأسبوع</span></div><div><b>${pw.days}</b><span>الأسبوع الماضي</span></div></div></div>
+    ${chart(mp.map(m=>({y:m.kg,l:fmtD(m.date)})),{title:'الوزن',unit:'كغ'})}`;
+  }else if(sub==='log'){
+    const ex=allEx().filter(e=>e.ty==='main');
+    body=`<form class="card form" id="lf"><h4>سجّل تمرينًا</h4><label>التاريخ<input name="date" type="date" value="${today()}"></label><label>التمرين<select name="ex">${ex.map(e=>`<option value="${esc(e.id)}">${esc(e.ar)}</option>`).join('')}</select></label><label>المجموعات<input name="sets" type="number" min="1" value="3"></label><label>التكرارات (أو الثواني)<input name="reps" type="number" min="1" value="10"></label><label>الوزن (كغ، 0 لوزن الجسم)<input name="weight" type="number" step="0.5" value="0"></label><label>الجهد المدرك RPE (1–10)<input name="rpe" type="number" min="1" max="10"></label><label>ملاحظة<input name="note"></label><button class="btn">احفظ</button></form>
+    <div class="card"><table class="t"><tr><th>التاريخ</th><th>التمرين</th><th>س×ت</th><th>وزن</th><th></th></tr>${s.logs.slice().sort((a,b)=>a.date<b.date?1:-1).slice(0,60).map(l=>`<tr><td>${fmtD(l.date)} ${demoTag(l)}</td><td>${esc((exById(l.ex)||{}).ar||l.ex)}</td><td>${esc(l.sets)}×${esc(l.reps)}</td><td>${esc(l.weight)}</td><td><button class="lnk" data-dl="${l.id}">حذف</button></td></tr>`).join('')||'<tr><td colspan="5">لا توجد سجلات بعد.</td></tr>'}</table></div>`;
+  }else if(sub==='body'){
+    const t=s.tests.filter(r=>r.test==='t_girth').sort((a,b)=>a.date<b.date?-1:1);const wl=t.map(r=>({y:(r.extra&&r.extra['الخصر'])||null,l:fmtD(r.date)})).filter(x=>x.y);
+    const mp=s.measures.slice().sort((a,b)=>a.date<b.date?-1:1);
+    body=`<p>سجّل قياساتك من مختبر الاختبارات (الطول والوزن، المحيطات). تظهر هنا التغيرات.</p><a class="btn" href="#/test/t_hw">سجّل الوزن والطول</a> <a class="btn ghost" href="#/test/t_girth">سجّل المحيطات</a>${chart(mp.map(m=>({y:m.kg,l:fmtD(m.date)})),{title:'الوزن',unit:'كغ'})}${chart(wl,{title:'محيط الخصر',unit:'سم'})}`;
+  }else if(sub==='reports'){
+    const exs={};s.logs.forEach(l=>{exs[l.ex]=(exs[l.ex]||0)+1});const top=Object.entries(exs).sort((a,b)=>b[1]-a[1]).slice(0,5);
+    const weeks=[];for(let i=7;i>=0;i--){const w=weekStats(i);weeks.push({y:Math.round(w.vol),l:w.start.slice(5)})}
+    const wd=[];for(let i=7;i>=0;i--){const w=weekStats(i);wd.push({y:w.days,l:w.start.slice(5)})}
+    const mo=new Date();const mk=mo.getFullYear()+'-'+String(mo.getMonth()+1).padStart(2,'0');const ml=s.logs.filter(l=>l.date.startsWith(mk));
+    body=`<div class="card"><h3>التقرير الأسبوعي (من ${fmtD(ws.start)})</h3><div class="stats"><div><b>${ws.days}</b><span>أيام تمرين</span></div><div><b>${ws.entries}</b><span>تمارين مسجلة</span></div><div><b>${ws.sets}</b><span>مجموعات</span></div><div><b>${Math.round(ws.vol)}</b><span>حجم كغ</span></div></div>
+    <p>مقارنة بالأسبوع الماضي: ${ws.days-pw.days>=0?'+':''}${ws.days-pw.days} يوم، ${Math.round(ws.vol-pw.vol)>=0?'+':''}${Math.round(ws.vol-pw.vol)} كغ حجم.</p>${ws.sleep!=null?`<p>متوسط النوم هذا الأسبوع: ${ws.sleep.toFixed(1)} ساعة (من ${ws.recN} تسجيلات).</p>`:''}</div>
+    <div class="card"><h3>التقرير الشهري</h3><p>${ml.length} تمارين مسجلة في ${new Set(ml.map(l=>l.date)).size} يومًا هذا الشهر.</p>${top.length?`<p>الأكثر تكرارًا: ${top.map(x=>esc((exById(x[0])||{}).ar||x[0])+' ('+x[1]+')').join('، ')}</p>`:''}</div>
+    ${chart(wd,{title:'أيام التمرين أسبوعيًا (آخر 8 أسابيع)'})}${chart(weeks,{title:'الحجم الأسبوعي',unit:'كغ'})}
+    <div class="actions"><button class="btn ghost" id="rp">طباعة / PDF</button><button class="btn ghost" id="rc">تصدير سجل التمارين (CSV)</button></div>`;
+  }else if(sub==='data'){
+    body=`<div class="card"><h3>نسخة احتياطية واستعادة</h3><p>بياناتك محفوظة على جهازك فقط. صدّر نسخة بصيغة JSON واحفظها في مكان آمن، واستعدها على أي جهاز.</p><div class="actions"><button class="btn" id="ex">تصدير كل البيانات</button><label class="btn ghost">استيراد<input type="file" id="im" accept=".json,application/json" hidden></label></div></div>
+    <div class="card"><h3>بيانات تجريبية</h3><p>تضيف بيانات واضحة بعلامة "تجريبي" لترى الرسوم والتقارير. يمكن حذفها كلها بنقرة، ولا تلمس بياناتك الحقيقية.</p><div class="actions"><button class="btn ghost" id="demo">إضافة بيانات تجريبية</button><button class="btn ghost" id="undemo">حذف التجريبية فقط</button></div></div>`;
+  }
+  render(`<h2>ملف الرياضي</h2>${nav}${body}`,'ملف الرياضي');
+  const pf=$('#pf');if(pf)pf.onsubmit=e=>{e.preventDefault();const f=new FormData(pf);for(const [k,v] of f.entries())s.profile[k]=(['age','cm','kg'].includes(k)?num(v):v);
+    if(s.profile.kg&&s.profile.cm&&!s.measures.some(m=>m.date===today()))s.measures.push({id:uid(),date:today(),kg:s.profile.kg,cm:s.profile.cm});save();toast('تم الحفظ');viewProfile('')};
+  const lf=$('#lf');if(lf)lf.onsubmit=e=>{e.preventDefault();const f=new FormData(lf);s.logs.push({id:uid(),date:f.get('date'),ex:f.get('ex'),sets:f.get('sets'),reps:f.get('reps'),weight:f.get('weight')||0,rpe:f.get('rpe'),note:f.get('note')});save();checkAch();toast('تم التسجيل');viewProfile('log')};
+  document.querySelectorAll('[data-dl]').forEach(b=>b.onclick=()=>{s.logs=s.logs.filter(l=>l.id!==b.dataset.dl);save();viewProfile('log')});
+  const rp=$('#rp');if(rp)rp.onclick=()=>window.print();
+  const rc=$('#rc');if(rc)rc.onclick=()=>{const rows=[['التاريخ','التمرين','مجموعات','تكرارات','وزن','RPE','ملاحظة']].concat(s.logs.map(l=>[l.date,(exById(l.ex)||{}).ar||l.ex,l.sets,l.reps,l.weight,l.rpe||'',l.note||'']));dl('body-os-log.csv','\ufeff'+rows.map(r=>r.map(c=>'"'+String(c==null?'':c).replace(/"/g,'""')+'"').join(',')).join('\r\n'),'text/csv')};
+  const ex=$('#ex');if(ex)ex.onclick=()=>dl('body-os-backup-'+today()+'.json',BO.exportAll(),'application/json');
+  const im=$('#im');if(im)im.onchange=e=>{const fl=e.target.files[0];if(!fl)return;const r=new FileReader();r.onload=()=>{try{if(!confirm('الاستيراد يستبدل بياناتك الحالية. متابعة؟'))return;BO.importAll(r.result);toast('تم الاستيراد');location.reload()}catch(err){toast('ملف غير صالح')}};r.readAsText(fl)};
+  const dm=$('#demo');if(dm)dm.onclick=addDemo;const ud=$('#undemo');if(ud)ud.onclick=()=>{s.logs=s.logs.filter(x=>!x.demo);s.tests=s.tests.filter(x=>!x.demo);s.recovery=s.recovery.filter(x=>!x.demo);s.measures=s.measures.filter(x=>!x.demo);save();toast('حُذفت البيانات التجريبية');viewProfile('data')};
+}
+function addDemo(){
+  const s=get();const d=new Date();
+  for(let i=28;i>=0;i-=2){const x=new Date(d);x.setDate(d.getDate()-i);const k=dkey(x);
+    s.logs.push({id:uid(),demo:1,date:k,ex:'Bodyweight_Squat',sets:3,reps:10+Math.round((28-i)/7),weight:0});
+    s.logs.push({id:uid(),demo:1,date:k,ex:'Pushups',sets:3,reps:8+Math.round((28-i)/6),weight:0});
+    s.recovery.push({id:uid(),demo:1,date:k,sleep:6.5+((i*7)%10)/10,quality:3,stress:2+(i%3),fatigue:2+(i%3),sore:2,water:2.2,rest:0,move:0});
+    if(i%7===0)s.measures.push({id:uid(),demo:1,date:k,kg:70-(28-i)/14,cm:175});}
+  s.tests.push({id:uid(),demo:1,test:'t_push',date:dkey(new Date(d.getTime()-28*864e5)),value:14,disp:'14 تكرار'});
+  s.tests.push({id:uid(),demo:1,test:'t_push',date:today(),value:19,disp:'19 تكرار'});
+  save();toast('أُضيفت بيانات تجريبية بعلامة "تجريبي"');viewProfile('data');
+}
+
+/* ===== التغذية ===== */
+function viewNutrition(){
+  const s=get();const p=s.profile;
+  const lessons=[];allTracks().filter(t=>t.id==='nutrition').forEach(t=>t.units.forEach(u=>u.lessons.forEach(l=>lessons.push(l))));
+  render(`<h2>التغذية الرياضية</h2><p class="note warn-card">الحاسبات تقديرية وليست وصفة علاجية. لا نقدم حميات علاجية أو تعاملًا مع اضطرابات الأكل. الحالات المرضية تُحال لأخصائي تغذية أو طبيب.</p>
+  <form class="card form" id="nf"><h3>حاسبة الطاقة والعناصر</h3>
+  <label>الجنس<select name="sex"><option value="m" ${p.sex!=='f'?'selected':''}>ذكر</option><option value="f" ${p.sex==='f'?'selected':''}>أنثى</option></select></label>
+  <label>العمر<input name="age" type="number" value="${esc(p.age||'')}" required></label><label>الوزن (كغ)<input name="kg" type="number" step="0.1" value="${esc(p.kg||'')}" required></label><label>الطول (سم)<input name="cm" type="number" step="0.1" value="${esc(p.cm||'')}" required></label>
+  <label>مستوى النشاط<select name="act">${Object.keys(C.act).map(k=>`<option value="${k}" ${k==1.55?'selected':''}>${C.act[k]}</option>`).join('')}</select></label>
+  <label>الهدف<select name="goal"><option value="maint">ثبات الوزن</option><option value="gain">زيادة كتلة (فائض خفيف)</option><option value="cut">خسارة دهون (عجز خفيف)</option><option value="endurance">رياضة تحمل</option></select></label>
+  <label>ساعات التدريب يوميًا (للماء)<input name="th" type="number" step="0.25" value="1"></label>
+  <button class="btn">احسب</button><div id="nr"></div></form>
+  <div class="card"><h3>أساسيات سريعة</h3><ul class="refs"><li>البروتين: بناء وإصلاح الأنسجة. مدى شائع للرياضيين 1.4–2.0 غ/كغ يوميًا في الأدبيات الرياضية.</li><li>الكربوهيدرات: وقود التمارين متوسطة وعالية الشدة.</li><li>الدهون: ضرورية للهرمونات وامتصاص فيتامينات A D E K.</li><li>الماء: العطش إشارة متأخرة. لون البول الفاتح علامة عملية تقريبية.</li></ul></div>
+  ${lessons.length?`<div class="card"><h3>دروس التغذية</h3><div class="list">${lessons.map(l=>`<a class="row" href="#/lesson/${esc(l.id)}"><b>${esc(l.t)}</b></a>`).join('')}</div></div>`:''}
+  ${nutMeals()}`,'التغذية');
+  $('#nf').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const sex=f.get('sex'),age=num(f.get('age')),kg=num(f.get('kg')),cm=num(f.get('cm')),act=+f.get('act'),goal=f.get('goal'),th=num(f.get('th'))||0;
+    if(!age||!kg||!cm){toast('أكمل البيانات');return}
+    const bmr=C.bmr(sex,kg,cm,age);const tdee=bmr*act;const m=C.macros(kg,tdee,goal);const wt=C.water(kg,th);
+    $('#nr').innerHTML=`<div class="card res"><h4>النتيجة التقديرية</h4><div class="stats"><div><b>${Math.round(bmr)}</b><span>معدل الأيض الأساسي BMR</span></div><div><b>${Math.round(tdee)}</b><span>احتياج الثبات TDEE</span></div><div><b>${m.kcal}</b><span>السعرات المقترحة</span></div></div>
+    <table class="t"><tr><th>العنصر</th><th>جرام</th><th>سعرات</th></tr><tr><td>بروتين (${m.pk} غ/كغ)</td><td>${m.p}</td><td>${m.p*4}</td></tr><tr><td>دهون</td><td>${m.f}</td><td>${m.f*9}</td></tr><tr><td>كربوهيدرات</td><td>${m.c}</td><td>${m.c*4}</td></tr></table>
+    <p>الماء المقدّر: حوالي ${(wt/1000).toFixed(2)} لتر يوميًا (35 مل/كغ + 0.6 لتر لكل ساعة تدريب). يزيد في الحر والعرق الشديد.</p>
+    <p class="note">المعادلة: Mifflin-St Jeor للـ BMR × عامل النشاط. الخطأ الفردي قد يصل ±10–15%، لذا راقب وزنك وأداءك أسبوعين وعدّل.${age<18?' للأقل من 18 سنة: هذه التقديرات غير مخصصة للنمو، والأفضل مراجعة أخصائي.':''}</p></div>`};
+}
+function nutMeals(){
+  const M=[['قبل التمرين (1–3 ساعات)','وجبة فيها كربوهيدرات متوسطة وبروتين وقليل من الدهون والألياف: أرز مع دجاج وخضار، أو شوفان مع حليب وموز، أو سندويتش جبن قليل الدسم مع فاكهة.'],['بعد التمرين','بروتين مع كربوهيدرات: زبادي مع فاكهة وعسل، أو بيض مع خبز، أو عدس مع أرز.'],['وجبة متوازنة عامة','نصف الطبق خضار، ربع بروتين (لحم، دجاج، سمك، بيض، فول، عدس)، ربع نشويات (أرز، بطاطس، خبز)، وملعقة دهون صحية (زيت زيتون، مكسرات).'],['خفيفة بين الوجبات','موز، تمر مع حليب، زبادي، حفنة مكسرات، بيض مسلوق.']];
+  return `<div class="card"><h3>أمثلة وجبات متوازنة</h3>${M.map(m=>`<p><b>${m[0]}:</b> ${m[1]}</p>`).join('')}<p class="note">أمثلة عامة وليست خطة علاجية. الأطعمة تُختار حسب تحملك وعاداتك.</p></div>`;
+}
+
+/* ===== الاستشفاء ===== */
+function viewRecovery(){
+  const s=get();const rs=s.recovery.slice().sort((a,b)=>a.date<b.date?-1:1);const ws=weekStats(0);
+  const last7=rs.slice(-7);const av=k=>{const v=last7.map(r=>num(r[k])).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
+  const sl=av('sleep'),fa=av('fatigue'),st=av('stress');
+  let tips=[];if(sl!=null&&sl<7)tips.push('متوسط نومك أقل من 7 ساعات. التوصية الشائعة للبالغين 7 ساعات فأكثر، وللمراهقين 8–10 ساعات.');if(fa!=null&&fa>=4)tips.push('مستوى التعب مرتفع في الأيام الأخيرة. فكّر بتخفيف الحجم أو إضافة يوم راحة.');if(st!=null&&st>=4)tips.push('الإجهاد المدرك مرتفع. التمرين الخفيف والمشي والنوم الكافي قد يساعد، وإن استمر فاستشر مختصًا.');
+  render(`<h2>مركز الاستشفاء والنوم</h2><p class="note">مؤشرات ذاتية تعليمية، وليست تشخيصًا طبيًا.</p>
+  <form class="card form" id="rf"><h4>سجّل يومك</h4><label>التاريخ<input name="date" type="date" value="${today()}"></label>
+  <label>ساعات النوم<input name="sleep" type="number" step="0.25" min="0" max="16" required></label>
+  <label>جودة النوم (1 سيئ – 5 ممتاز)<input name="quality" type="range" min="1" max="5" value="3"></label>
+  <label>الإجهاد المدرك (1 قليل – 5 شديد)<input name="stress" type="range" min="1" max="5" value="2"></label>
+  <label>التعب (1–5)<input name="fatigue" type="range" min="1" max="5" value="2"></label>
+  <label>الألم العضلي المتأخر (1–5)<input name="sore" type="range" min="1" max="5" value="2"></label>
+  <label>الماء (لتر)<input name="water" type="number" step="0.1" min="0"></label>
+  <label>حركة خفيفة (دقائق)<input name="move" type="number" min="0"></label>
+  <label class="inl"><input type="checkbox" name="rest"> يوم راحة كامل</label>
+  <label>ملاحظات<input name="note"></label><button class="btn">احفظ</button></form>
+  ${tips.length?`<div class="card warn-card">${tips.map(t=>`<p>${esc(t)}</p>`).join('')}</div>`:''}
+  <div class="card"><div class="stats"><div><b>${sl!=null?sl.toFixed(1):'—'}</b><span>متوسط النوم (7 أيام)</span></div><div><b>${fa!=null?fa.toFixed(1):'—'}</b><span>متوسط التعب</span></div><div><b>${st!=null?st.toFixed(1):'—'}</b><span>متوسط الإجهاد</span></div></div></div>
+  ${chart(rs.filter(r=>r.sleep!=null).slice(-14).map(r=>({y:num(r.sleep),l:fmtD(r.date)})),{title:'ساعات النوم',unit:'ساعة'})}${chart(rs.slice(-14).map(r=>({y:num(r.fatigue),l:fmtD(r.date)})),{title:'التعب (1–5)'})}
+  <div class="card"><h3>إرشادات عامة للاستشفاء</h3><ul class="refs"><li>النوم: ثبّت موعد النوم والاستيقاظ، وقلل الشاشات قبل النوم بساعة.</li><li>الراحة بين الحصص: عادةً 48 ساعة قبل تدريب نفس العضلة بشدة عالية.</li><li>أيام الاستشفاء: مشي، سباحة خفيفة، إطالة، حركة خفيفة.</li><li>الترطيب والأكل الكافي بعد التمرين.</li><li>ألم حاد أو متزايد أو تورم أو دوخة: توقف واستشر مختصًا.</li></ul><a class="btn ghost" href="#/track/recovery">دروس النوم والاستشفاء</a></div>
+  <div class="card"><table class="t"><tr><th>التاريخ</th><th>نوم</th><th>جودة</th><th>إجهاد</th><th>تعب</th><th></th></tr>${rs.slice().reverse().slice(0,20).map(r=>`<tr><td>${fmtD(r.date)} ${demoTag(r)}</td><td>${esc(r.sleep)}</td><td>${esc(r.quality)}</td><td>${esc(r.stress)}</td><td>${esc(r.fatigue)}</td><td><button class="lnk" data-d="${r.id}">حذف</button></td></tr>`).join('')||'<tr><td colspan="6">لا سجلات بعد.</td></tr>'}</table></div>`,'الاستشفاء');
+  $('#rf').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const o={id:uid()};for(const [k,v] of f.entries())o[k]=v;o.rest=!!f.get('rest');s.recovery=s.recovery.filter(r=>r.date!==o.date||r.demo);s.recovery.push(o);save();checkAch();toast('تم الحفظ');viewRecovery()};
+  document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{s.recovery=s.recovery.filter(r=>r.id!==b.dataset.d);save();viewRecovery()});
+}
+
+/* ===== التحديات ===== */
+const CH=[
+ {id:'c_train3',t:'ثلاثة أيام تمرين',d:'سجّل تمرينًا في 3 أيام مختلفة هذا الأسبوع.',kind:'days',n:3},
+ {id:'c_sleep',t:'نوم منتظم',d:'سجّل نومًا من 7 ساعات فأكثر في 4 أيام هذا الأسبوع.',kind:'sleep',n:4},
+ {id:'c_test',t:'اختبار دوري',d:'سجّل نتيجة اختبار واحد على الأقل من المختبر هذا الأسبوع.',kind:'test',n:1},
+ {id:'c_lesson',t:'تعلّم أسبوعي',d:'أكمل درسين هذا الأسبوع.',kind:'lesson',n:2},
+ {id:'c_water',t:'ترطيب',d:'سجّل شرب لترين أو أكثر في 4 أيام.',kind:'water',n:4}
+];
+function currentChallenge(){const w=Math.floor(Date.now()/(7*864e5));return CH[w%CH.length]}
+function chProgress(c){
+  const s=get();const w=weekStats(0);const a=w.start,b=w.end;const inW=d=>d>=a&&d<b;
+  if(c.kind==='days')return w.days;
+  if(c.kind==='sleep')return s.recovery.filter(r=>inW(r.date)&&num(r.sleep)>=7).length;
+  if(c.kind==='test')return s.tests.filter(r=>inW(r.date)).length;
+  if(c.kind==='lesson')return Object.values(s.done).filter(d=>inW(d)).length;
+  if(c.kind==='water')return s.recovery.filter(r=>inW(r.date)&&num(r.water)>=2).length;
+  return 0;
+}
+const ACH=[
+ {id:'a1',t:'أول تسجيل تمرين',f:s=>s.logs.length>=1},{id:'a2',t:'10 تسجيلات تمرين',f:s=>s.logs.length>=10},{id:'a3',t:'أول اختبار بدني',f:s=>s.tests.length>=1},
+ {id:'a4',t:'أول درس مكتمل',f:s=>Object.keys(s.done).length>=1},{id:'a5',t:'10 دروس مكتملة',f:s=>Object.keys(s.done).length>=10},{id:'a6',t:'7 أيام نوم مسجلة',f:s=>s.recovery.length>=7},
+ {id:'a7',t:'اجتياز اختبار وحدة بدرجة 80%+',f:s=>Object.keys(s.quiz).length>=1&&false},{id:'a8',t:'برنامج تدريبي محفوظ',f:s=>s.programs.length>=1}
+];
+function checkAch(){const s=get();let n=0;ACH.forEach(a=>{if(!s.ach[a.id]&&a.f(s)){s.ach[a.id]=today();n++;toast('إنجاز جديد: '+a.t)}});if(n)save()}
+function viewChallenges(){
+  const s=get();const cur=currentChallenge();const w=weekStats(0);
+  render(`<h2>التحديات والإنجازات</h2><p class="note">التحديات تشجع الانتظام وليس المبالغة. لا تتجاهل الألم أو الإجهاد، وخذ يوم راحة عند الحاجة.</p>
+  <div class="card"><h3>هذا الأسبوع: ${esc(cur.t)}</h3><p>${esc(cur.d)}</p><div class="pb"><i style="width:${Math.min(100,Math.round(100*chProgress(cur)/cur.n))}%"></i></div><small>${chProgress(cur)} من ${cur.n}</small></div>
+  <div class="card"><h3>كل التحديات الأسبوعية</h3>${CH.map(c=>`<p><b>${esc(c.t)}:</b> ${esc(c.d)} <small>(${Math.min(chProgress(c),c.n)}/${c.n})</small></p>`).join('')}</div>
+  <form class="card form" id="gf"><h3>هدف شهري</h3><label>هدفي لهذا الشهر<input name="g" value="${esc((s.challenges.goal)||'')}" placeholder="مثال: 12 تمرينًا هذا الشهر"></label><label>عدد التمارين المستهدفة<input name="n" type="number" value="${esc(s.challenges.goalN||12)}"></label><button class="btn">احفظ</button>${(()=>{const m=new Date();const mk=m.getFullYear()+'-'+String(m.getMonth()+1).padStart(2,'0');const dd=new Set(s.logs.filter(l=>l.date.startsWith(mk)).map(l=>l.date)).size;const n=s.challenges.goalN||12;return `<div class="pb"><i style="width:${Math.min(100,Math.round(100*dd/n))}%"></i></div><small>${dd} أيام تمرين من ${n}</small>`})()}</form>
+  <div class="card"><h3>الاختبارات الدورية</h3><p>أعد اختبارًا من المختبر كل 4–6 أسابيع بنفس الظروف.</p><a class="btn ghost" href="#/lab">اذهب للمختبر</a></div>
+  <div class="card"><h3>الإنجازات</h3><div class="ach">${ACH.map(a=>`<div class="ac ${s.ach[a.id]?'on':''}">${s.ach[a.id]?'🏅':'🔒'}<span>${esc(a.t)}</span></div>`).join('')}</div></div>
+  <form class="card form" id="rmf"><h3>تذكير التمرين</h3><label class="inl"><input type="checkbox" name="on" ${s.settings.remindEnabled?'checked':''}> فعّل التذكير</label><label>الوقت<input type="time" name="t" value="${esc(s.settings.remindTime)}"></label><fieldset><legend>الأيام</legend>${['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'].map((d,i)=>`<label class="inl"><input type="checkbox" name="d" value="${i}" ${s.settings.remindDays.includes(i)?'checked':''}> ${d}</label>`).join('')}</fieldset><button class="btn">احفظ التذكير</button><p class="note">التذكير داخل التطبيق: يظهر عند فتح التطبيق بعد الوقت المحدد إن لم تسجّل تمرينًا. إشعارات النظام قد لا تعمل في نسخة APK لأنها تتطلب صلاحيات وخدمة خلفية لم نفعّلها.</p></form>`,'التحديات');
+  $('#gf').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);s.challenges.goal=f.get('g');s.challenges.goalN=num(f.get('n'))||12;save();toast('تم الحفظ');viewChallenges()};
+  $('#rmf').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);s.settings.remindEnabled=!!f.get('on');s.settings.remindTime=f.get('t')||'18:00';s.settings.remindDays=f.getAll('d').map(Number);save();toast('تم حفظ التذكير')};
+}
+function reminderDue(){
+  const s=get().settings;if(!s.remindEnabled)return false;const n=new Date();if(!s.remindDays.includes(n.getDay()))return false;
+  const [h,m]=s.remindTime.split(':').map(Number);if(n.getHours()*60+n.getMinutes()<h*60+m)return false;
+  return !get().logs.some(l=>l.date===today());
+}
+
+/* ===== الفيديو ===== */
+const VF={cat:'',lang:'',q:''};
+function viewVideos(){
+  const V=allVideos();const cats=[...new Set(V.map(v=>v.cat))];
+  render(`<h2>مكتبة الفيديو</h2><p class="note">كل فيديو هنا تحقق منه المطوّر عند الإضافة عبر خدمة oEmbed الرسمية (يوتيوب)، وتظهر حالة الصلاحية وتاريخ آخر فحص. الفيديو قد يُحذف لاحقًا، فاضغط "افتح الأصلي" إن لم يعمل التضمين. لا نحمّل ولا نعيد رفع أي محتوى.</p>
+  <input type="search" id="vq" placeholder="ابحث في الفيديوهات…" value="${esc(VF.q)}"><div class="filters"><select id="vc"><option value="">كل التصنيفات</option>${cats.map(c=>`<option ${VF.cat===c?'selected':''}>${esc(c)}</option>`).join('')}</select><select id="vl"><option value="">كل اللغات</option>${[...new Set(V.map(v=>v.lang))].map(c=>`<option ${VF.lang===c?'selected':''}>${esc(c)}</option>`).join('')}</select></div><div id="vr"></div>`,'الفيديو');
+  const run=()=>{const L=V.filter(v=>(!VF.cat||v.cat===VF.cat)&&(!VF.lang||v.lang===VF.lang)&&(!VF.q||matches(v.title+' '+v.channel+' '+(v.desc||''),VF.q)));
+    $('#vr').innerHTML=`<p><b>${L.length}</b> فيديو</p>`+(L.map(v=>`<div class="card vid"><b>${esc(v.title)}</b><p class="meta">${esc(v.channel)} · ${esc(v.lang)}${v.lang!=='العربية'?' (لغة أصلية، لا ترجمة عربية مضمونة)':''} · ${esc(v.cat)} · ${esc(v.level||'')}</p><p>${esc(v.desc||'')}</p><p class="meta">حالة الرابط: ${v.ok?'✅ صالح عند الفحص':'⚠️ غير مؤكد'} (${esc(v.checked||'')})</p>
+    <details><summary>تشغيل داخل التطبيق</summary><div class="emb" data-id="${esc(v.id)}"><button class="btn ghost loadv" data-id="${esc(v.id)}">حمّل المشغل (يتطلب إنترنت)</button></div></details>
+    <a class="btn" target="_blank" rel="noopener" href="${esc(v.url)}">افتح الأصلي</a></div>`).join('')||emptyBox('لا فيديوهات بهذه الفلاتر.'));
+    document.querySelectorAll('.loadv').forEach(b=>b.onclick=()=>{const id=b.dataset.id;b.parentNode.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}" title="فيديو" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"></iframe><p class="note">إن ظهر خطأ في التشغيل فاضغط "افتح الأصلي".</p>`})};
+  $('#vq').oninput=e=>{VF.q=e.target.value;run()};$('#vc').onchange=e=>{VF.cat=e.target.value;run()};$('#vl').onchange=e=>{VF.lang=e.target.value;run()};run();
+}
+
+/* ===== القاموس ===== */
+function viewGlossary(q){
+  const G=allGloss();
+  render(`<h2>قاموس المصطلحات العلمية</h2><input id="gq" type="search" value="${esc(q||'')}" placeholder="ابحث بالعربية أو الإنجليزية"><p id="gc"></p><div id="gr"></div>`,'القاموس');
+  const run=v=>{const L=G.filter(g=>!v||matches(g.join(' '),v));$('#gc').innerHTML=`<b>${L.length}</b> مصطلح`;$('#gr').innerHTML=L.map(g=>`<div class="card"><b>${esc(g[0])}</b> <small dir="ltr">${esc(g[1])}</small><p>${esc(g[2])}</p></div>`).join('')||emptyBox('لا نتائج.')};
+  $('#gq').oninput=e=>run(e.target.value);run(q||'');
+}
+
+/* ===== الإدارة ===== */
+function viewAdmin(sub){
+  const c=custom();const s=get();
+  const tabs=[['','نظرة'],['lesson','درس'],['ex','تمرين'],['video','فيديو'],['gloss','مصطلح'],['links','فحص الروابط'],['tech','تقنية ونقل']];
+  const nav=`<div class="tabs">${tabs.map(t=>`<a href="#/admin/${t[0]}" class="${(sub||'')===t[0]?'on':''}">${t[1]}</a>`).join('')}</div>`;
+  let b='';
+  if(!sub){b=`<div class="card"><h3>المحتوى</h3><div class="stats"><div><b>${allTracks().length}</b><span>مسارات</span></div><div><b>${Object.keys(lessonIndex()).length}</b><span>دروس</span></div><div><b>${allEx().length}</b><span>تمارين</span></div><div><b>${allVideos().length}</b><span>فيديو</span></div><div><b>${allGloss().length}</b><span>مصطلحات</span></div></div><p>ما تضيفه من هنا يُخزَّن على هذا الجهاز ويظهر فورًا دون إعادة بناء التطبيق. يمكن تصديره كملف JSON ونقله لجهاز آخر أو لنسخة الويب.</p><div class="actions"><button class="btn" id="cx">تصدير المحتوى المخصص</button><label class="btn ghost">استيراد محتوى<input type="file" id="ci" accept=".json" hidden></label></div></div>
+  <div class="card"><h3>المستخدمون والاشتراكات والصلاحيات</h3><p>التطبيق حاليًا بلا حسابات: كل بيانات المستخدم على جهازه. لا يوجد نظام مستخدمين أو اشتراكات أو دفع. هذه الأجزاء تحتاج خادمًا وقاعدة بيانات، وهي موثقة في صفحة "تقنية ونقل" كبنية مجهزة وليست مفعّلة.</p></div>
+  <div class="card"><h3>متابعة الاستخدام</h3><p>لا تُرسل أي بيانات استخدام لأي جهة. المقاييس التالية محلية فقط: ${s.logs.length} تسجيل تمرين، ${s.tests.length} نتيجة اختبار، ${Object.keys(s.done).length} درس مكتمل.</p></div>
+  <div class="card"><h3>إدارة اللغة</h3><p>اللغة العربية هي الأساسية والافتراضية. الإنجليزية تظهر بجانب المصطلحات. واجهة إنجليزية كاملة غير مفعلة بعد، وسيُذكر ذلك في تقرير التسليم.</p></div>`}
+  else if(sub==='lesson'){const T=allTracks().filter(t=>t.id!=='custom');b=`<form class="card form" id="af"><h4>إضافة درس</h4><label>المسار<select name="track">${T.map(t=>`<option value="${esc(t.id)}">${esc(t.ar)}</option>`).join('')}</select></label><label>العنوان<input name="t" required></label><label>أهداف (سطر لكل هدف)<textarea name="goals"></textarea></label><label>النص (فقرات مفصولة بسطر فارغ)<textarea name="body" rows="8" required></textarea></label><label>المراجع (سطر لكل مرجع: العنوان | الرابط اختياري)<textarea name="refs"></textarea></label><button class="btn">أضف</button></form>${(c.lessons||[]).map(l=>`<div class="card">${esc(l.t)} <button class="lnk" data-dl="lessons|${l.id}">حذف</button></div>`).join('')}`}
+  else if(sub==='ex'){b=`<form class="card form" id="af"><h4>إضافة تمرين</h4><label>الاسم بالعربية<input name="ar" required></label><label>الاسم بالإنجليزية<input name="en"></label><label>نمط الحركة<select name="pat">${Object.keys(PAT).map(k=>`<option value="${k}">${PAT[k]}</option>`).join('')}</select></label><label>المنطقة<select name="cat">${Object.keys(CAT).map(k=>`<option value="${k}">${CAT[k]}</option>`).join('')}</select></label><label>العضلات (مفصولة بفاصلة)<input name="m"></label><label>المستوى<select name="lv"><option value="1">مبتدئ</option><option value="2">متوسط</option></select></label><label>وضع البداية<textarea name="start"></textarea></label><label>الخطوات (سطر لكل خطوة)<textarea name="steps" required></textarea></label><label>رابط الصورة (اختياري، من مصدر مسموح)<input name="img" type="url"></label><button class="btn">أضف</button><p class="note">لا تضع صورة لا تمثل التمرين. إن لم تتوفر صورة تظهر الصورة المفقودة كمربع فارغ.</p></form>${(c.ex||[]).map(l=>`<div class="card">${esc(l.ar)} <button class="lnk" data-dl="ex|${l.id}">حذف</button></div>`).join('')}`}
+  else if(sub==='video'){b=`<form class="card form" id="af"><h4>إضافة فيديو</h4><label>رابط يوتيوب<input name="url" type="url" required placeholder="https://www.youtube.com/watch?v=…"></label><label>التصنيف<input name="cat" value="شرح التمارين"></label><label>اللغة<input name="lang" value="العربية"></label><label>الوصف<input name="desc"></label><button class="btn">تحقق وأضف</button><div id="ar"></div></form>${(c.videos||[]).map(l=>`<div class="card">${esc(l.title)} <button class="lnk" data-dl="videos|${l.id}">حذف</button></div>`).join('')}`}
+  else if(sub==='gloss'){b=`<form class="card form" id="af"><h4>إضافة مصطلح</h4><label>العربي<input name="a" required></label><label>الإنجليزي<input name="e"></label><label>التعريف<textarea name="d" required></textarea></label><button class="btn">أضف</button></form>${(c.gloss||[]).map((l,i)=>`<div class="card">${esc(l[0])} <button class="lnk" data-dl="gloss|${i}">حذف</button></div>`).join('')}`}
+  else if(sub==='links'){b=`<div class="card"><h3>مراجعة الروابط</h3><p>يفحص التطبيق صلاحية فيديوهات يوتيوب عبر خدمة oEmbed (يتطلب إنترنت).</p><button class="btn" id="chk">افحص الفيديوهات الآن</button><div id="cr"></div></div>`}
+  else if(sub==='tech'){b=`<div class="card"><h3>الاستقلالية والنقل</h3><ul class="refs"><li>المحتوى الأساسي ملفات JS/JSON مفتوحة داخل مجلد التطبيق، وقابلة للقراءة والتعديل وللنقل لأي استضافة ثابتة.</li><li>بيانات المستخدم في localStorage ويمكن تصديرها JSON من ملف الرياضي.</li><li>الصور والخطوط داخل الحزمة (تعمل دون إنترنت).</li><li>الفيديوهات تُفتح من يوتيوب (تحتاج إنترنت). لا نعيد رفعها.</li><li>لا يوجد خادم ولا قاعدة بيانات، لذا النسخ الاحتياطي هو تصدير JSON يدويًا (لا نسخ تلقائي دوري).</li></ul></div>
+  <div class="card"><h3>هيكل البيانات</h3><pre dir="ltr">${esc('bodyos.v1 (localStorage)\n settings, profile, measures[{date,kg,cm}]\n logs[{date,ex,sets,reps,weight,rpe}]\n programs[{id,name,params,days[{warm,main,cool}],progress}]\n tests[{test,date,value,disp,note}]\n recovery[{date,sleep,quality,stress,fatigue,sore,water}]\n done{lessonId:date}, quiz{track:unit:score}\n custom{lessons,ex,videos,gloss}\nContent files: data/*.js (EX, TESTS, TRACKS, GLOSS, VIDEOS)')}</pre></div>
+  <div class="card"><h3>خدمات خارجية</h3><ul class="refs"><li>يوتيوب: للتضمين والروابط فقط.</li><li>لا مفاتيح API ولا خدمات مدفوعة.</li></ul></div>
+  <div class="card"><h3>الجاهزية التجارية (بنية فقط)</h3><p>مستويات مخططة: مجاني، احترافي، باقة مدربين، باقة أكاديميات. لا يوجد نظام دفع ولا اشتراك ولا حسابات في هذه النسخة. المتاح الآن: تصدير البرامج للطباعة وPDF، وجداول CSV تفتح في Excel.</p></div>`}
+  render(`<h2>لوحة الإدارة</h2><p class="note">لوحة محلية على هذا الجهاز. لا تحتاج كلمة مرور لأنها لا تلمس أي خادم.</p>${nav}${b}`,'الإدارة');
+  const cx=$('#cx');if(cx)cx.onclick=()=>dl('body-os-content.json',JSON.stringify(custom(),null,1),'application/json');
+  const ci=$('#ci');if(ci)ci.onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);const c=custom();['lessons','ex','videos','gloss'].forEach(k=>{c[k]=(c[k]||[]).concat(o[k]||[])});save();toast('تم استيراد المحتوى');viewAdmin('')}catch(er){toast('ملف غير صالح')}};r.readAsText(f)};
+  document.querySelectorAll('[data-dl]').forEach(x=>x.onclick=()=>{const [k,id]=x.dataset.dl.split('|');if(k==='gloss')c.gloss.splice(+id,1);else c[k]=c[k].filter(y=>y.id!==id);save();viewAdmin(sub)});
+  const af=$('#af');if(af)af.onsubmit=async e=>{e.preventDefault();const f=new FormData(af);
+    if(sub==='lesson'){c.lessons.push({id:'u'+uid(),track:f.get('track'),t:f.get('t'),goals:f.get('goals').split('\n').map(x=>x.trim()).filter(Boolean),body:f.get('body').split(/\n\s*\n/).map(p=>'<p>'+esc(p)+'</p>').join(''),refs:f.get('refs').split('\n').filter(Boolean).map(l=>{const p=l.split('|');return {t:p[0].trim(),u:(p[1]||'').trim()||undefined}})})}
+    if(sub==='ex'){const id='x'+uid();c.ex.push({id,ar:f.get('ar'),en:f.get('en')||'',pat:f.get('pat'),cat:f.get('cat'),m:(f.get('m')||'').split(/[,،]/).map(x=>x.trim()).filter(Boolean),eq:['bw'],lv:+f.get('lv'),ab:['strength'],ty:'main',co:'متحرك',start:f.get('start')||'—',steps:f.get('steps').split('\n').filter(Boolean),br:'—',mk:[['—','—']],w:'',img:f.get('img')?[f.get('img'),f.get('img')]:['','']})}
+    if(sub==='gloss'){c.gloss.push([f.get('a'),f.get('e')||'',f.get('d')])}
+    if(sub==='video'){const u=f.get('url');const id=ytId(u);if(!id){toast('رابط يوتيوب غير صالح');return}$('#ar').textContent='جارٍ التحقق…';
+      try{const r=await fetch('https://www.youtube.com/oembed?format=json&url='+encodeURIComponent('https://www.youtube.com/watch?v='+id));if(!r.ok)throw 0;const j=await r.json();c.videos.push({id,uid:uid(),title:j.title,channel:j.author_name,url:'https://www.youtube.com/watch?v='+id,lang:f.get('lang'),cat:f.get('cat'),desc:f.get('desc'),level:'',ok:true,checked:today()});}
+      catch(er){$('#ar').innerHTML='<p class="bad">تعذّر التحقق من الفيديو (غير متاح أو لا يوجد إنترنت). لم يُضَف.</p>';return}}
+    save();toast('تمت الإضافة');viewAdmin(sub)};
+  const ch=$('#chk');if(ch)ch.onclick=async()=>{const V=allVideos();const out=$('#cr');out.innerHTML='جارٍ الفحص…';let ok=0,bad=[];for(const v of V){try{const r=await fetch('https://www.youtube.com/oembed?format=json&url='+encodeURIComponent('https://www.youtube.com/watch?v='+v.id));if(r.ok)ok++;else bad.push(v.title)}catch(e){bad.push(v.title+' (تعذّر الاتصال)')}}out.innerHTML=`<p class="ok">${ok} صالح من ${V.length}</p>${bad.length?'<p class="bad">مشكلات:</p><ul>'+bad.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':''}`};
+}
+function ytId(u){const m=String(u).match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);return m?m[1]:null}
+
+/* ===== الإعدادات ===== */
+function viewSettings(){
+  const s=get();
+  render(`<h2>الإعدادات</h2><div class="card form"><label>السمة<select id="th"><option value="dark" ${s.settings.theme==='dark'?'selected':''}>ليلي</option><option value="light" ${s.settings.theme==='light'?'selected':''}>نهاري</option></select></label><label>حجم الخط<select id="fs"><option value="">عادي</option><option value="lg" ${s.settings.fs==='lg'?'selected':''}>كبير</option><option value="xl" ${s.settings.fs==='xl'?'selected':''}>كبير جدًا</option></select></label></div>
+  <div class="card"><h3>عن Body OS</h3><p>الإصدار ${esc(window.BO_VERSION||'')}. اللغة العربية هي الأساسية. لا تستخدم النسخة أي حساب أو خادم، وبياناتك على جهازك.</p><a class="btn ghost" href="#/admin">لوحة الإدارة</a> <a class="btn ghost" href="#/about">حدود التطبيق والمراجع</a></div>`,'الإعدادات');
+  $('#th').onchange=e=>{s.settings.theme=e.target.value;save();applyTheme()};
+  $('#fs').onchange=e=>{s.settings.fs=e.target.value;save();applyTheme()};
+}
+function viewAbout(){
+  render(`${back('#/settings','الإعدادات')}<h2>حدود التطبيق والمراجع</h2>
+  <div class="card"><h3>ما هو Body OS</h3><p>تطبيق تعليمي وتطبيقي عربي: دروس، مكتبة تمارين، بناء برامج، اختبارات، تغذية وحاسبات، استشفاء ومتابعة. لا يشخّص ولا يعالج، ولا يغني عن المدرب أو الطبيب.</p></div>
+  <div class="card"><h3>المصادر</h3><ul class="refs">${(window.SOURCES||[]).map(r=>`<li>${refHtml(r)}</li>`).join('')}</ul><p class="note">لم نضع في الدروس أي رقم أو توصية منسوبة لمرجع إلا ما راجعناه فعلًا. باقي الدروس شرح عام بأسلوبنا دون نسبة لمرجع محدد.</p></div>
+  <div class="card"><h3>ما يعتمد على خدمة خارجية</h3><ul class="refs"><li>تشغيل الفيديوهات: يوتيوب (إنترنت).</li><li>فحص الروابط في لوحة الإدارة: خدمة oEmbed الخاصة بيوتيوب.</li></ul></div>`,'عن التطبيق');
+}
+function notFound(){render(`<h2>الصفحة غير موجودة</h2><a class="btn" href="#/">الرئيسية</a>`)}
+function applyTheme(){const s=get().settings;document.documentElement.dataset.theme=s.theme;document.documentElement.dataset.fs=s.fs||'';const m=document.querySelector('meta[name=theme-color]');if(m)m.content=s.theme==='light'?'#f4f6f8':'#0d1117'}
+
+/* ===== الموجّه ===== */
+function route(){
+  const raw=location.hash.slice(1)||'/';const [pp,qs]=raw.split('?');const P=pp.split('/').filter(Boolean);const q=new URLSearchParams(qs||'');
+  const k=P[0]||'';
+  try{
+  if(k==='')return viewHome();
+  if(k==='search')return viewSearch(q.get('q')||'');
+  if(k==='academy')return viewAcademy();
+  if(k==='track')return viewTrack(P[1]);
+  if(k==='lesson')return viewLesson(P[1]);
+  if(k==='quiz')return viewQuiz(P[1],P[2]);
+  if(k==='library')return viewLibrary();
+  if(k==='ex')return viewEx(P[1]);
+  if(k==='builder')return viewBuilder();
+  if(k==='program')return viewProgram(P[1],false);
+  if(k==='lab')return viewLab();
+  if(k==='test')return viewTest(P[1]);
+  if(k==='profile')return viewProfile(P[1]||'');
+  if(k==='nutrition')return viewNutrition();
+  if(k==='recovery')return viewRecovery();
+  if(k==='challenges')return viewChallenges();
+  if(k==='videos')return viewVideos();
+  if(k==='glossary')return viewGlossary(q.get('q'));
+  if(k==='admin')return viewAdmin(P[1]||'');
+  if(k==='settings')return viewSettings();
+  if(k==='about')return viewAbout();
+  notFound();
+  }catch(err){console.error(err);render(`<h2>حدث خطأ</h2><p>${esc(err.message)}</p><a class="btn" href="#/">الرئيسية</a>`)}
+}
+window.addEventListener('hashchange',route);
+window.BOAPP={route,searchAll,allEx,allTracks,allVideos,allGloss,buildProgram,weekStats,SCHEME,GOALS,exById,lessonIndex};
+window.addEventListener('DOMContentLoaded',()=>{
+  applyTheme();
+  const sb=$('#gs');if(sb)sb.onsubmit=e=>{e.preventDefault();const v=$('#gq0').value.trim();if(v)go('#/search?q='+encodeURIComponent(v))};
+  route();
+  if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&!/appassets/.test(location.host)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+});
+})();
+
+</script>
+</body></html>
