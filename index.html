@@ -842,7 +842,7 @@ window.addEventListener('DOMContentLoaded',()=>{
   applyTheme();
   const sb=$('#gs');if(sb)sb.onsubmit=e=>{e.preventDefault();const v=$('#gq0').value.trim();if(v)go('#/search?q='+encodeURIComponent(v))};
   route();
-  if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&!/appassets/.test(location.host)){/*sw disabled on pages preview*/.catch(()=>{})}
+  if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&!/appassets/.test(location.host)){}
 });
 })();
 
