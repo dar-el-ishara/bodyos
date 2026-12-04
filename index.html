@@ -97,6 +97,26 @@ pre{overflow:auto;background:var(--card2);padding:8px;border-radius:8px;font-siz
 .astep .anumb{fill:#fff;font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:central}
 .astep figcaption{font-size:12px;line-height:1.4;color:#e8d5cc;margin-top:6px}
 .astep figcaption b{display:block;color:#ffa25c;margin-bottom:2px}
+
+/* ==== محرك الحركة ==== */
+.animwrap{margin:12px 0}
+.animbox{background:#160d10;border:1px solid #3a2220;border-radius:16px;padding:10px}
+.animhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.animhead b{color:#ffa25c;font-size:14px}
+.animbtn{background:#2a1518;color:#ffd9c2;border:1px solid #ff5c2b;border-radius:10px;padding:5px 12px;font:inherit;font-size:13px}
+.animstage{background:#120a0d;border-radius:12px;overflow:hidden}
+.animfig{display:block;width:100%;max-width:320px;margin:0 auto;height:auto}
+.animfig .limb line{stroke:#ff5c2b;stroke-width:5;stroke-linecap:round}
+.animfig .gnd{stroke:#4a2a24;stroke-width:2}
+.animfig .hd{stroke:#ff5c2b;stroke-width:4;fill:none}
+.animfig .jt{fill:#ffa25c}
+.animfig .ash{fill:#2a1518;opacity:.85}
+.animsteps{margin:10px 0 0;padding:0 18px 0 0;list-style:none;counter-reset:ast}
+.animsteps li{counter-increment:ast;position:relative;padding:6px 30px 6px 8px;margin:0 0 4px;border-radius:10px;font-size:13px;line-height:1.5;color:#e8d5cc;transition:background .18s ease,color .18s ease}
+.animsteps li:before{content:counter(ast,arabic-indic);position:absolute;right:0;top:6px;width:22px;height:22px;border-radius:50%;background:#2a1518;color:#ffa25c;font-size:12px;display:flex;align-items:center;justify-content:center}
+.animsteps li.active{background:rgba(255,92,43,.14);color:#fff;box-shadow:inset 0 0 0 1px #ff5c2b}
+.animsteps li.active:before{background:#ff5c2b;color:#fff}
+@media (prefers-reduced-motion: reduce){.animsteps li{transition:none}}
 </style>
 </head>
 <body>
@@ -418,7 +438,7 @@ function viewEx(id){
   const e=exById(id);if(!e)return notFound();const s=get();
   const rel=allEx().filter(x=>x.id!==e.id&&x.pat===e.pat).slice(0,4);
   render(`${back('#/library','المكتبة')}<h2>${esc(e.ar)}</h2><p class="meta">${esc(e.en)}</p>
-  <div class="artsteps">${window.ART?ART.steps(e):''}</div><div class="imgs">${[0,1].map(i=>`<figure><img src="${imgOf(e,i)}" alt="${esc(e.ar)} ${i?'الوضع النهائي':'وضع البداية'}"><figcaption>${i?'الوضع الآخر':'وضع البداية'}</figcaption></figure>`).join('')}</div>
+  <div class="animwrap">${window.ART?ART.anim(e):''}</div><div class="artsteps">${window.ART?ART.steps(e):''}</div><div class="imgs">${[0,1].map(i=>`<figure><img src="${imgOf(e,i)}" alt="${esc(e.ar)} ${i?'الوضع النهائي':'وضع البداية'}"><figcaption>${i?'الوضع الآخر':'وضع البداية'}</figcaption></figure>`).join('')}</div>
   <p class="note">الصور لنفس التمرين من قاعدة free-exercise-db (ترخيص Unlicense، ملكية عامة).</p>
   <div class="card"><div class="kv"><span>المنطقة</span><b>${esc(CAT[e.cat]||'')}</b><span>نمط الحركة</span><b>${esc(PAT[e.pat]||'')}</b><span>المستوى</span><b>${esc(LV[e.lv]||'')}</b><span>نوع الانقباض</span><b>${esc(e.co||'')}</b><span>القدرات</span><b>${esc((e.ab||[]).map(a=>ABIL[a]).join('، '))}</b><span>الأدوات</span><b>${esc((e.eq||[]).map(a=>EQ[a]).join(' أو '))}</b><span>النوع</span><b>${esc(TYPE[e.ty]||'')}</b></div></div>
   <div class="card"><h4>العضلات العاملة</h4><p>${e.m.map(x=>`<span class="chip">${esc(x)}</span>`).join(' ')}</p></div>
