@@ -83,6 +83,20 @@ pre{overflow:auto;background:var(--card2);padding:8px;border-radius:8px;font-siz
 @media(min-width:700px){.exgrid{grid-template-columns:repeat(3,1fr)}.grid2{grid-template-columns:repeat(4,1fr)}}
 @media print{.top,nav.tab,.noprint,#toast,.back{display:none!important}body{background:#fff;color:#000;padding:0}.card{border:1px solid #999;break-inside:avoid;background:#fff}a{color:#000}}
 
+
+/* ==== رسوم خطوات التمارين ==== */
+.artsteps{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px;margin:10px 0 14px}
+.astep{margin:0;background:#1a1014;border:1px solid #3a2220;border-radius:12px;padding:8px}
+.apanel svg{width:100%;height:auto;display:block}
+.abg{fill:#1a1014}
+.astep .limb line{stroke:#ff5c2b;stroke-width:5;stroke-linecap:round}
+.astep .gnd{stroke:#4a2a24;stroke-width:2}
+.astep .hd{stroke:#ff5c2b;stroke-width:4;fill:none}
+.astep .jt{fill:#ffa25c}
+.astep .anum{fill:#ff5c2b}
+.astep .anumb{fill:#fff;font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.astep figcaption{font-size:12px;line-height:1.4;color:#e8d5cc;margin-top:6px}
+.astep figcaption b{display:block;color:#ffa25c;margin-bottom:2px}
 </style>
 </head>
 <body>
@@ -211,6 +225,7 @@ window.BO={norm,matches,load,save,get,uid,today,exportAll,importAll,C};
 <script src="d47.js"></script>
 <script src="d48.js"></script>
 <script>(function(){if(typeof TRACKS==="undefined")return;TRACKS.forEach(function(t){(t.units||[]).forEach(function(u){var seen={},out=[];(u.lessons||[]).forEach(function(l){if(l&&l.id&&!seen[l.id]){seen[l.id]=1;out.push(l)}});u.lessons=out;});});})();</script><script src="d4.js"></script>
+<script src="art.js"></script>
 <script>
 /* Body OS: التطبيق الرئيسي */
 (function(){
@@ -403,7 +418,7 @@ function viewEx(id){
   const e=exById(id);if(!e)return notFound();const s=get();
   const rel=allEx().filter(x=>x.id!==e.id&&x.pat===e.pat).slice(0,4);
   render(`${back('#/library','المكتبة')}<h2>${esc(e.ar)}</h2><p class="meta">${esc(e.en)}</p>
-  <div class="imgs">${[0,1].map(i=>`<figure><img src="${imgOf(e,i)}" alt="${esc(e.ar)} ${i?'الوضع النهائي':'وضع البداية'}"><figcaption>${i?'الوضع الآخر':'وضع البداية'}</figcaption></figure>`).join('')}</div>
+  <div class="artsteps">${window.ART?ART.steps(e):''}</div><div class="imgs">${[0,1].map(i=>`<figure><img src="${imgOf(e,i)}" alt="${esc(e.ar)} ${i?'الوضع النهائي':'وضع البداية'}"><figcaption>${i?'الوضع الآخر':'وضع البداية'}</figcaption></figure>`).join('')}</div>
   <p class="note">الصور لنفس التمرين من قاعدة free-exercise-db (ترخيص Unlicense، ملكية عامة).</p>
   <div class="card"><div class="kv"><span>المنطقة</span><b>${esc(CAT[e.cat]||'')}</b><span>نمط الحركة</span><b>${esc(PAT[e.pat]||'')}</b><span>المستوى</span><b>${esc(LV[e.lv]||'')}</b><span>نوع الانقباض</span><b>${esc(e.co||'')}</b><span>القدرات</span><b>${esc((e.ab||[]).map(a=>ABIL[a]).join('، '))}</b><span>الأدوات</span><b>${esc((e.eq||[]).map(a=>EQ[a]).join(' أو '))}</b><span>النوع</span><b>${esc(TYPE[e.ty]||'')}</b></div></div>
   <div class="card"><h4>العضلات العاملة</h4><p>${e.m.map(x=>`<span class="chip">${esc(x)}</span>`).join(' ')}</p></div>
