@@ -1,8 +1,9 @@
-window.BO_VERSION="12.61";
-/* Body OS: رسوم خطوات التمارين (SVG مرسوم داخل التطبيق، يعمل بلا إنترنت) */
+window.BO_VERSION="12.62";
+/* Body OS: رسوم وتحريك خطوات التمارين (SVG داخل التطبيق، يعمل بلا إنترنت) */
 (function(){
   const ARD=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
   const an=n=>String(n).split('').map(c=>ARD[+c]||c).join('');
+  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const D=Math.PI/180;
   const TOR=34, THI=23, SHI=23, FOO=9, UAR=18, FAR=16, HR=7.5;
 
@@ -39,18 +40,30 @@ window.BO_VERSION="12.61";
     carry:[{hx:62,hy:56,to:4,th:2,sh:-2,ft:0,ua:8,fa:-2},{hx:62,hy:58,to:8,th:8,sh:-6,ft:0,ua:10,fa:-2},{hx:62,hy:58,to:10,th:12,sh:-10,ft:0,ua:12,fa:-2}],
     plyo:[{hx:60,hy:74,to:16,th:44,sh:-34,ft:0,ua:40,fa:-20},{hx:60,hy:50,to:6,th:-6,sh:6,ft:-20,ua:120,fa:40},{hx:60,hy:60,to:10,th:26,sh:-16,ft:0,ua:70,fa:10}],
     speed:[{hx:60,hy:58,to:24,th:34,sh:-10,ft:-12,ua:56,fa:-40},{hx:60,hy:60,to:26,th:-20,sh:34,ft:12,ua:-40,fa:-70},{hx:60,hy:58,to:24,th:44,sh:-18,ft:-16,ua:70,fa:-50}],
-    delt:[{hx:62,hy:56,to:4,th:2,sh:-2,ft:0,ua:14,fa:-8},{hx:62,hy:56,to:4,th:2,sh:-2,ft:0,ua:86,fa:6},{hx:62,hy:56,to:4,th:2,sh:-2,ft:0,ua:96,fa:2}],
-    carry2:[{hx:62,hy:56,to:4,th:2,sh:-2,ft:0,ua:8,fa:-2},{hx:62,hy:58,to:8,th:8,sh:-6,ft:0,ua:10,fa:-2},{hx:62,hy:58,to:10,th:12,sh:-10,ft:0,ua:12,fa:-2}]
+    delt:[{hx:62,hy:56,to:4,th:2,sh:-2,ft:0,ua:14,fa:-8},{hx:62,hy:56,to:4,th:2,sh:-2,ft:0,ua:86,fa:6},{hx:62,hy:56,to:4,th:2,sh:-2,ft:0,ua:96,fa:2}]
   };
-  P.push=P.push_h; P.pull=P.pull_h; P.carry2=P.carry;
+  P.push=P.push_h; P.pull=P.pull_h;
 
   function poseAt(pat,t){
     const k=P[pat]||P.squat;
     return t<=0.5 ? lerp(k[0],k[1],t*2) : lerp(k[1],k[2],(t-0.5)*2);
   }
-  const L=(a,b)=>`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}"/>`;
-  const G='#ff5c2b', G2='#ffa25c', SK='#ffd9c2';
+  // 1 = حركة ذهاب وعودة (سكوات، ضغط، سمانة)، 0 = تصاعد فقط، 2 = ثابتة
+  const ARC={squat:1,hinge:0,lunge:0,bridge:0,push_h:1,push_v:0,pull_h:0,pull_v:0,arms:1,core:0,cardio:1,mobility:0,stretch:0,calf:1,carry:2,plyo:1,speed:1,delt:0,push:1,pull:0};
+  function phases(pat,st){
+    const n=st.length, arc=ARC[pat]===undefined?0:ARC[pat];
+    let prev=0;
+    return st.map((x,i)=>{
+      const u=n>1?i/(n-1):0;
+      let ph = arc===1 ? 1-Math.abs(1-2*u) : (arc===2 ? 0.4 : u);
+      if(/^(حافظ|استمر|ابق|ثبّت|ابقَ)/.test(x||'')) ph=prev;
+      if(i===0) ph=0;
+      prev=ph;
+      return ph;
+    });
+  }
 
+  const L=(a,b)=>`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}"/>`;
   function fig(p){
     const q=pts(p);
     let s='';
@@ -67,24 +80,111 @@ window.BO_VERSION="12.61";
     return `<figure class="astep"><div class="apanel"><svg viewBox="0 0 120 120" role="img" aria-label="رسم الخطوة ${an(n)}"><rect x="0" y="0" width="120" height="120" rx="14" class="abg"/>${fig(poseAt(pat,t))}<circle class="anum" cx="20" cy="20" r="12"/><text class="anumb" x="20" y="20">${an(n)}</text></svg></div><figcaption><b>الخطوة ${an(n)}</b><span>${stepText||''}</span></figcaption></figure>`;
   }
 
+  /* ===== المحرّك المتحرك ===== */
+  const ease=t=>t<0.5?2*t*t:1-2*(1-t)*(1-t);
+  let RAF=0, cur=null, paused=false, t0=0, phNow=0;
+
+  function setPose(svg,pat,ph){
+    const q=pts(poseAt(pat,ph));
+    const g=n=>svg.querySelector('[data-seg="'+n+'"]');
+    const set=(n,a,b)=>{const el=g(n);if(el){el.setAttribute('x1',a[0].toFixed(2));el.setAttribute('y1',a[1].toFixed(2));el.setAttribute('x2',b[0].toFixed(2));el.setAttribute('y2',b[1].toFixed(2));}};
+    set('torso',q.sho,q.hip); set('thigh',q.hip,q.knee); set('shin',q.knee,q.ankle); set('foot',q.ankle,q.toe);
+    set('uarm',q.sho,q.elb); set('farm',q.elb,q.wri);
+    const hd=g('head'); if(hd){hd.setAttribute('cx',q.head[0].toFixed(2));hd.setAttribute('cy',q.head[1].toFixed(2));}
+    const j1=g('hip'); if(j1){j1.setAttribute('cx',q.hip[0].toFixed(2));j1.setAttribute('cy',q.hip[1].toFixed(2));}
+    const j2=g('sho'); if(j2){j2.setAttribute('cx',q.sho[0].toFixed(2));j2.setAttribute('cy',q.sho[1].toFixed(2));}
+    const j3=g('knee'); if(j3){j3.setAttribute('cx',q.knee[0].toFixed(2));j3.setAttribute('cy',q.knee[1].toFixed(2));}
+    const sh=svg.querySelector('.ash');
+    if(sh){const k=Math.max(0.5,Math.min(1.1,1-(104-q.hip[1])/95));sh.setAttribute('rx',(26*k).toFixed(1));sh.setAttribute('ry',(4*k).toFixed(1));}
+  }
+  function mark(ph,dir){
+    if(!cur||!cur.lis.length)return;
+    let best=-1,bd=9;
+    for(let i=0;i<cur.phs.length;i++){
+      const d=Math.abs(cur.phs[i]-ph);
+      if(d<bd-0.001){bd=d;best=i;}
+      else if(Math.abs(d-bd)<0.001){
+        if(dir>0&&cur.phs[i]>cur.phs[best])best=i;
+        if(dir<0&&cur.phs[i]<cur.phs[best])best=i;
+      }
+    }
+    cur.lis.forEach((li,i)=>li.classList.toggle('active',i===best));
+  }
+  function tick(now){
+    if(!cur){RAF=0;return;}
+    if(document.hidden){RAF=requestAnimationFrame(tick);return;}
+    if(!paused){
+      const cyc=3600, u=((now-t0)%cyc)/cyc;
+      if(u<0.40) phNow=ease(u/0.40);
+      else if(u<0.50) phNow=1;
+      else if(u<0.90) phNow=1-ease((u-0.50)/0.40);
+      else phNow=0;
+      setPose(cur.svg,cur.pat,phNow);
+      mark(phNow,u<0.45?1:-1);
+    }
+    RAF=requestAnimationFrame(tick);
+  }
+  function scan(){
+    const svg=document.querySelector('.animfig');
+    if(!svg){ if(cur){cur=null;cancelAnimationFrame(RAF);RAF=0;} return; }
+    if(cur&&cur.svg===svg) return;
+    const box=svg.closest('.animbox');
+    const lis=box?[...box.querySelectorAll('.animsteps li')]:[];
+    cur={svg,pat:svg.dataset.pat||'squat',box,lis,phs:lis.map(li=>parseFloat(li.dataset.ph))};
+    const btn=box?box.querySelector('.animbtn'):null;
+    try{ paused=window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ paused=false; }
+    if(btn){
+      btn.textContent=paused?'تشغيل':'إيقاف';
+      btn.setAttribute('aria-pressed',String(!paused));
+      btn.onclick=()=>{ paused=!paused; btn.textContent=paused?'تشغيل':'إيقاف'; btn.setAttribute('aria-pressed',String(!paused)); if(!paused)t0=performance.now(); };
+    }
+    t0=performance.now();
+    phNow=0;
+    setPose(svg,cur.pat,0.55);
+    mark(0.55,1);
+    if(!RAF) RAF=requestAnimationFrame(tick);
+  }
+  try{ new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true}); }catch(e){}
+  if(document.readyState!=='loading') setTimeout(scan,200); else document.addEventListener('DOMContentLoaded',()=>setTimeout(scan,200));
+  window.addEventListener('hashchange',()=>setTimeout(scan,120));
+
   window.ART={
     panel,
+    phases,
     steps(e){
       const st=(e.steps||[]).slice(0,6);
       if(!st.length)return '';
-      const n=st.length, pat=e.pat||'squat';
-      const ARC={squat:1,hinge:0,lunge:0,bridge:0,push_h:1,push_v:0,pull_h:0,pull_v:0,arms:1,core:0,cardio:1,mobility:0,stretch:0,calf:1,carry:2,plyo:1,speed:1,delt:0,push:1,pull:0};
-      const arc=ARC[pat]===undefined?0:ARC[pat];
-      let prev=0;
-      return st.map((x,i)=>{
-        const u=n>1?i/(n-1):0;
-        let ph = arc===1 ? 1-Math.abs(1-2*u) : (arc===2 ? 0.4 : u);
-        if(/^(حافظ|استمر|ابق|ثبّت|ابقَ)/.test(x||'')) ph=prev;
-        if(i===0) ph=0;
-        prev=ph;
-        return panel(pat,ph,i+1,x);
-      }).join('');
+      const pat=e.pat||'squat', ph=phases(pat,st);
+      return st.map((x,i)=>panel(pat,ph[i],i+1,x)).join('');
     },
-    thumb(e){return `<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="0" y="0" width="120" height="120" rx="14" class="abg"/>${fig(poseAt(e.pat||'squat',0.55))}</svg>`;}
+    anim(e){
+      const st=(e.steps||[]).slice(0,6);
+      if(!st.length)return '';
+      const pat=e.pat||'squat', ph=phases(pat,st);
+      const q=pts(poseAt(pat,0.55));
+      const svg=`<svg class="animfig" data-pat="${pat}" viewBox="0 0 120 120" role="img" aria-label="حركة التمرين">
+        <defs><radialGradient id="agr" cx="50%" cy="32%" r="80%"><stop offset="0" stop-color="#2a1518"/><stop offset="1" stop-color="#160d10"/></radialGradient></defs>
+        <rect x="0" y="0" width="120" height="120" rx="16" fill="url(#agr)"/>
+        <ellipse class="ash" cx="60" cy="107" rx="26" ry="4"/>
+        <line class="gnd" x1="8" y1="106" x2="112" y2="106"/>
+        <g class="limb">
+          <line data-seg="torso" x1="${q.sho[0].toFixed(1)}" y1="${q.sho[1].toFixed(1)}" x2="${q.hip[0].toFixed(1)}" y2="${q.hip[1].toFixed(1)}"/>
+          <line data-seg="thigh" x1="${q.hip[0].toFixed(1)}" y1="${q.hip[1].toFixed(1)}" x2="${q.knee[0].toFixed(1)}" y2="${q.knee[1].toFixed(1)}"/>
+          <line data-seg="shin" x1="${q.knee[0].toFixed(1)}" y1="${q.knee[1].toFixed(1)}" x2="${q.ankle[0].toFixed(1)}" y2="${q.ankle[1].toFixed(1)}"/>
+          <line data-seg="foot" x1="${q.ankle[0].toFixed(1)}" y1="${q.ankle[1].toFixed(1)}" x2="${q.toe[0].toFixed(1)}" y2="${q.toe[1].toFixed(1)}"/>
+          <line data-seg="uarm" x1="${q.sho[0].toFixed(1)}" y1="${q.sho[1].toFixed(1)}" x2="${q.elb[0].toFixed(1)}" y2="${q.elb[1].toFixed(1)}"/>
+          <line data-seg="farm" x1="${q.elb[0].toFixed(1)}" y1="${q.elb[1].toFixed(1)}" x2="${q.wri[0].toFixed(1)}" y2="${q.wri[1].toFixed(1)}"/>
+        </g>
+        <circle class="hd" data-seg="head" cx="${q.head[0].toFixed(1)}" cy="${q.head[1].toFixed(1)}" r="${HR}"/>
+        <circle class="jt" data-seg="hip" cx="${q.hip[0].toFixed(1)}" cy="${q.hip[1].toFixed(1)}" r="2.2"/>
+        <circle class="jt" data-seg="sho" cx="${q.sho[0].toFixed(1)}" cy="${q.sho[1].toFixed(1)}" r="2.2"/>
+        <circle class="jt" data-seg="knee" cx="${q.knee[0].toFixed(1)}" cy="${q.knee[1].toFixed(1)}" r="2"/>
+      </svg>`;
+      return `<div class="animbox"><div class="animhead"><b>الحركة خطوة بخطوة</b><button type="button" class="animbtn" aria-pressed="true">إيقاف</button></div>
+        <div class="animstage">${svg}</div>
+        <ol class="animsteps">${st.map((x,i)=>`<li data-ph="${ph[i].toFixed(3)}">${esc(x)}</li>`).join('')}</ol></div>`;
+    },
+    thumb(e){return `<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="0" y="0" width="120" height="120" rx="14" class="abg"/>${fig(poseAt(e.pat||'squat',0.55))}</svg>`;},
+    stop(){ if(cur){cur=null;cancelAnimationFrame(RAF);RAF=0;} }
   };
 })();
