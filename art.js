@@ -477,7 +477,7 @@ function fix(g){var out=[],tk=[],nm=[];
   }
   function texts(){
     var q=document.querySelector('.top .gs input'); if(q&&q.placeholder!=='ابحث')q.placeholder='ابحث';
-    var h=document.querySelector('.hero h1'); if(h&&h.textContent.trim()==='Body OS')h.textContent='أكاديمية Body OS';
+    var h=document.querySelector('.hero h1'); if(h){var t=h.textContent.trim(); if(t==='Body OS'||t==='أكاديمية Body OS')h.textContent='أكاديمية الجسم';}
     var ts=document.querySelectorAll('.tile span');
     for(var i=0;i<ts.length;i++){ if(/تمرين/.test(ts[i].textContent)&&/بصور/.test(ts[i].textContent)) ts[i].textContent=ts[i].textContent.replace('بصور','بالصور والخطوات'); }
   }
