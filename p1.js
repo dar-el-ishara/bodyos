@@ -22,7 +22,7 @@ function ap(){window.TRACKS.forEach(function(t){t.units.forEach(function(u){u.le
  if(l.id!=="sp1"||String(l.body).indexOf("PMC4723183")>=0) return;
  var b=String(l.body), at=b.indexOf("<p>المصدر");
  b= at>=0 ? b.slice(0,at)+ADDX+b.slice(at) : b+ADDX;
- var refs=(l.refs||[]).concat([RX]), goals=(l.goals||[]).slice(); if(goals.indexOf(GX)<0) goals.push(GX);
+ var refs=(l.refs||[]).concat([RX]), goals=(l.goals||[]).slice(); if(goals.indexOf(GX)<0&&goals.length<8) goals.push(GX);
  u.lessons[i]=Object.assign({},l,{body:b,refs:refs,goals:goals});
 });});});}
 ap();setTimeout(ap,0);setTimeout(ap,400);setTimeout(ap,1500);window.addEventListener("load",ap);window.addEventListener("hashchange",ap);
