@@ -3,11 +3,19 @@
   var AR = /[\u0660-\u0669]/;
   var ZERO = /(^|[\s،:.·()\[\]|])\u0660(?=$|[\s،:.·()\[\]|])/g;
 
-  var REMAP = {
+  var MAP_LIGHT = {
     "rgb(91, 99, 107)": "var(--mu)",
     "rgb(239, 230, 210)": "var(--bg)",
     "rgb(255, 255, 255)": "var(--card)",
     "rgb(34, 34, 34)": "var(--tx)"
+  };
+  var MAP_DARK = {
+    "rgb(200, 16, 46)": "var(--ac)",
+    "rgb(255, 255, 255)": "var(--tx)",
+    "rgb(91, 99, 107)": "var(--mu)",
+    "rgb(31, 35, 40)": "var(--tx)",
+    "rgb(246, 241, 231)": "var(--bg)",
+    "rgb(217, 119, 6)": "var(--ac2)"
   };
 
   function fixNode(t) {
@@ -45,19 +53,20 @@
   function fixPalette(root) {
     var app = root || document.getElementById("app");
     if (!app) return;
+    var dark = document.documentElement.getAttribute("data-theme") === "dark";
+    var M = dark ? MAP_DARK : MAP_LIGHT;
     var all = app.querySelectorAll("*");
     for (var i = 0; i < all.length; i++) {
       var e = all[i];
-      if (e.hasAttribute("data-bo-pal")) continue;
       var cs = getComputedStyle(e);
-      var changed = false;
       var c = cs.color;
-      if (REMAP[c]) { e.style.color = REMAP[c]; changed = true; }
-      var bg = cs.backgroundColor;
-      if (REMAP[bg]) { e.style.backgroundColor = REMAP[bg]; changed = true; }
-      var bd = cs.borderTopColor;
-      if (REMAP[bd] && cs.borderTopWidth !== "0px") { e.style.borderColor = REMAP[bd]; changed = true; }
-      if (changed) e.setAttribute("data-bo-pal", "1");
+      var v = M[c];
+      if (v && e.style.color !== v) e.style.color = v;
+      if (!dark) {
+        var bg = cs.backgroundColor;
+        var vb = M[bg];
+        if (vb && bg !== "rgba(0, 0, 0, 0)" && e.style.backgroundColor !== vb) e.style.backgroundColor = vb;
+      }
     }
   }
 
@@ -108,6 +117,8 @@
       fixPalette();
       fixHeads();
     }).observe(app, { childList: true, subtree: true });
+    new MutationObserver(function () { fixPalette(); fixHeads(); })
+      .observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   });
 })();
 document.write('<script src="data/tracks438.js"><\/script>');
