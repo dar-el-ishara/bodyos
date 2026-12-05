@@ -451,6 +451,9 @@ function fix(g){var out=[],tk=[],nm=[];
 /* ===== v13.50b: أرقام عربية-هندية + هيدر أنظف + نصوص الكروت ===== */
 (function(){
   var css=[
+   "html,body{overflow-x:hidden!important}",
+   "table.t{width:100%!important;max-width:100%!important;table-layout:fixed!important;font-size:.9rem}",
+   "table.t td,table.t th{word-break:break-word;overflow-wrap:anywhere}",
    ".top a.hb[aria-label='الرئيسية']{display:none!important}",
    "@media(max-width:430px){.top .gs input{display:none!important}.top .gs{background:transparent!important;border:0!important;padding:0!important;min-width:0!important}.top .gs button{background:transparent!important;color:#fff!important;border:0!important}}"
   ];
