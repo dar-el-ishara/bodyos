@@ -1,4 +1,4 @@
-window.BO_VERSION="13.49";
+window.BO_VERSION="13.50";
 /* Body OS: رسوم وتحريك خطوات التمارين (SVG داخل التطبيق، يعمل بلا إنترنت) */
 (function(){
   const ARD=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
@@ -446,4 +446,43 @@ function fix(g){var out=[],tk=[],nm=[];
   window.addEventListener('load',function(){def();put();mount()});
   window.addEventListener('hashchange',function(){def();put();setTimeout(mount,60)});
   setInterval(mount,1200);
+})();
+
+/* ===== v13.50b: أرقام عربية-هندية + هيدر أنظف + نصوص الكروت ===== */
+(function(){
+  var css=[
+   ".top a.hb[aria-label='الرئيسية']{display:none!important}",
+   "@media(max-width:430px){.top .gs input{display:none!important}.top .gs{background:transparent!important;border:0!important;padding:0!important;min-width:0!important}.top .gs button{background:transparent!important;color:#fff!important;border:0!important}}"
+  ];
+  function put(){var s=document.getElementById('bo-theme3')||document.createElement('style');s.id='bo-theme3';s.textContent=css.join('');if(!s.parentNode)document.head.appendChild(s);}
+  var AR='٠١٢٣٤٥٦٧٨٩';
+  function arDigits(t){return t.replace(/[0-9]/g,function(d){return AR[+d]})}
+  function skip(el){
+    if(!el)return true;
+    var n=el.nodeName;
+    if(n==='SCRIPT'||n==='STYLE'||n==='CODE'||n==='PRE')return true;
+    var p=el.closest?el.closest('.refs,code,pre,.src,[data-en]'):null;
+    if(p)return true;
+    var t=el.textContent||'';
+    return /PMC\d|PMID|doi\.org|https?:\/\//.test(t);
+  }
+  function digits(){
+    if(!document.body)return;
+    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null,false),n,list=[];
+    while((n=w.nextNode())){ if(!n.nodeValue||!/[0-9]/.test(n.nodeValue))continue; if(skip(n.parentElement))continue; list.push(n); }
+    list.forEach(function(x){x.nodeValue=arDigits(x.nodeValue)});
+  }
+  function texts(){
+    var q=document.querySelector('.top .gs input'); if(q&&q.placeholder!=='ابحث')q.placeholder='ابحث';
+    var h=document.querySelector('.hero h1'); if(h&&h.textContent.trim()==='Body OS')h.textContent='أكاديمية Body OS';
+    var ts=document.querySelectorAll('.tile span');
+    for(var i=0;i<ts.length;i++){ if(/تمرين/.test(ts[i].textContent)&&/بصور/.test(ts[i].textContent)) ts[i].textContent=ts[i].textContent.replace('بصور','بالصور والخطوات'); }
+  }
+  function all(){put();texts();digits();}
+  all();
+  document.addEventListener('DOMContentLoaded',all);
+  window.addEventListener('load',all);
+  window.addEventListener('hashchange',function(){setTimeout(all,80)});
+  var mo=new MutationObserver(function(){clearTimeout(window.__boT);window.__boT=setTimeout(all,120)});
+  try{mo.observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
 })();
