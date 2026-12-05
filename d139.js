@@ -18,6 +18,24 @@
     }
   }
 
+
+  function hideLatin(root) {
+    var app = root || document.getElementById("app");
+    if (!app) return;
+    var sm = app.querySelectorAll("small");
+    for (var i = 0; i < sm.length; i++) {
+      var e = sm[i];
+      if (e.getAttribute("data-bo-en")) continue;
+      var t = (e.textContent || "").trim();
+      if (!t || t.length > 40) continue;
+      if (/[\u0600-\u06FF]/.test(t)) continue;
+      if (!/[A-Za-z]{3,}/.test(t)) continue;
+      if (t === "Body OS") continue;
+      e.setAttribute("data-bo-en", "1");
+      e.style.display = "none";
+    }
+  }
+
   function walk(root) {
     if (!root) return;
     if (root.nodeType === 3) { fixNode(root); return; }
@@ -31,6 +49,7 @@
   }
 
   window.addEventListener("load", function () {
+    hideLatin();
     walk(document.getElementById("app") || document.body);
     var app = document.getElementById("app");
     if (!app) return;
@@ -38,6 +57,7 @@
       for (var i = 0; i < ms.length; i++) {
         var m = ms[i];
         for (var j = 0; j < m.addedNodes.length; j++) walk(m.addedNodes[j]);
+        hideLatin();
       }
     }).observe(app, { childList: true, subtree: true });
   });
