@@ -481,7 +481,23 @@ function fix(g){var out=[],tk=[],nm=[];
     var ts=document.querySelectorAll('.tile span');
     for(var i=0;i<ts.length;i++){ if(/تمرين/.test(ts[i].textContent)&&/بصور/.test(ts[i].textContent)) ts[i].textContent=ts[i].textContent.replace('بصور','بالصور والخطوات'); }
   }
-  function all(){put();texts();digits();}
+  function all(){put();texts();digits();zero();}
+  function zero(){
+    var st=document.querySelector('.streak');
+    if(st){
+      var b=st.querySelector('b'), sp=st.querySelector('span');
+      if(b&&/^[0٠]$/.test(b.textContent.trim())){
+        b.textContent='ابدأ'; if(sp)sp.textContent='سلسلتك النهاردة';
+      }
+    }
+    var cand=document.querySelectorAll('b,span,strong,em,i');
+    for(var i=0;i<cand.length;i++){var e=cand[i];
+      if(e.closest&&e.closest('.streak'))continue;
+      if(e.children.length)continue;
+      if(/^[0٠]$/.test(e.textContent.trim()))e.textContent='صفر';
+    }
+  }
+
   all();
   document.addEventListener('DOMContentLoaded',all);
   window.addEventListener('load',all);
