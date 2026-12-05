@@ -24,3 +24,4 @@ TRACKS.forEach(function(t){t.units.forEach(function(u){u.lessons.forEach(functio
   GLOSS_NEW.forEach(function(g){ if(!have[g[0]]){ GLOSS.push(g); have[g[0]]=1; } });
 })();
 })();
+document.write('<script src="d123.js"><\/script>');
