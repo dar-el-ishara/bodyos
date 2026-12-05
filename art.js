@@ -238,3 +238,26 @@ function fix(g){var out=[],tk=[],nm=[];
   s.textContent="nav.tab{padding-bottom:max(env(safe-area-inset-bottom),14px)!important}nav.tab a{min-height:64px!important;padding:8px 2px 6px!important;line-height:1.35!important}nav.tab a span{font-size:.75rem!important;line-height:1.4!important;padding-bottom:2px}main,#app,.wrap{padding-bottom:110px}";
   (document.head||document.documentElement).appendChild(s);
 })();
+
+/* v13.48: أيقونات الشريط السفلي SVG داخل التطبيق (لا اعتماد على خط رموز قد يكون ناقصًا). */
+(function(){
+  var P={
+    "#/":'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
+    "#/academy":'<path d="M4 4h7a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4z"/><path d="M20 4h-7"/><path d="M20 4v14h-7"/>',
+    "#/library":'<path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/>',
+    "#/lab":'<circle cx="12" cy="13" r="7.5"/><path d="M12 13V9M9.5 3h5"/>',
+    "#/profile":'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>'
+  };
+  function ic(){
+    var as=document.querySelectorAll("nav.tab a");
+    as.forEach(function(a){
+      if(a.getAttribute("data-ic")) return;
+      var d=P[a.getAttribute("href")]; if(!d) return;
+      var n=a.firstChild; if(n&&n.nodeType===3) a.removeChild(n);
+      var w=document.createElement("i"); w.style.cssText="display:block;font-style:normal;line-height:0;margin-bottom:3px";
+      w.innerHTML='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
+      a.insertBefore(w,a.firstChild); a.setAttribute("data-ic","1");
+    });
+  }
+  ic(); document.addEventListener("DOMContentLoaded",ic); window.addEventListener("load",ic);
+})();
