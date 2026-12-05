@@ -1,4 +1,4 @@
-window.BO_VERSION="13.54";
+window.BO_VERSION="13.56";
 /* Body OS: رسوم وتحريك خطوات التمارين (SVG داخل التطبيق، يعمل بلا إنترنت) */
 (function(){
   const ARD=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
@@ -522,6 +522,7 @@ function fix(g){var out=[],tk=[],nm=[];
       +".hero .streak b{font-size:1rem!important;line-height:1.2;display:block}"
       +".hero .streak span{font-size:.7rem!important;line-height:1.25;display:block}"
       +".tile b{white-space:nowrap}"
+      +".tile span{min-height:2.5em;display:block}"
       +"@media(max-width:389px){.tile b{font-size:.86rem!important;line-height:1.25!important}.tile{padding:10px 8px!important}}";
     (document.head||document.documentElement).appendChild(st);
   }
@@ -544,6 +545,21 @@ function fix(g){var out=[],tk=[],nm=[];
       if(sp&&sp.textContent.indexOf('سلسلتك')>=0)sp.textContent='النهاردة';
     }
   }
+
+  function digitSizes(){
+    var all=document.body?document.body.querySelectorAll('*'):[];
+    var re=/[\u0660-\u0669]/;
+    for(var i=0;i<all.length;i++){
+      var e=all[i];
+      if(e.children&&e.children.length) continue;
+      var t=e.textContent||'';
+      if(!re.test(t)) continue;
+      var fs=parseFloat(getComputedStyle(e).fontSize)||16;
+      var isCounter=e.tagName==='B'||e.tagName==='STRONG'||/\.(stat|num|count|kpi)/.test(e.className||'');
+      var min=isCounter?20:14;
+      if(fs<min) e.style.setProperty('font-size',min+'px','important');
+    }
+  }
   function fixTc(){
     var els=document.querySelectorAll('.tile,.card,.hero,[style*="--tc"]');
     for(var i=0;i<els.length;i++){
@@ -551,7 +567,7 @@ function fix(g){var out=[],tk=[],nm=[];
       if(e.style&&e.style.getPropertyValue('--tc')) e.style.setProperty('--tc','#c8102e','important');
     }
   }
-  function run(){ try{css();fixBack();fixStreak();fixTc();}catch(e){} }
+  function run(){ try{css();fixBack();fixStreak();fixTc();digitSizes();}catch(e){} }
   run();
   document.addEventListener('DOMContentLoaded',run);
   window.addEventListener('hashchange',function(){setTimeout(run,60)});
