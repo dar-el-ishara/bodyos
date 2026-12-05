@@ -1,4 +1,4 @@
-window.BO_VERSION="13.53";
+window.BO_VERSION="13.54";
 /* Body OS: رسوم وتحريك خطوات التمارين (SVG داخل التطبيق، يعمل بلا إنترنت) */
 (function(){
   const ARD=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
@@ -544,7 +544,14 @@ function fix(g){var out=[],tk=[],nm=[];
       if(sp&&sp.textContent.indexOf('سلسلتك')>=0)sp.textContent='النهاردة';
     }
   }
-  function run(){ try{css();fixBack();fixStreak();}catch(e){} }
+  function fixTc(){
+    var els=document.querySelectorAll('.tile,.card,.hero,[style*="--tc"]');
+    for(var i=0;i<els.length;i++){
+      var e=els[i];
+      if(e.style&&e.style.getPropertyValue('--tc')) e.style.setProperty('--tc','#c8102e','important');
+    }
+  }
+  function run(){ try{css();fixBack();fixStreak();fixTc();}catch(e){} }
   run();
   document.addEventListener('DOMContentLoaded',run);
   window.addEventListener('hashchange',function(){setTimeout(run,60)});
