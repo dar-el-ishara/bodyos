@@ -1,9 +1,10 @@
 /* d137.js — شاشة التعريف الأولى + زر «ما هذا التطبيق؟» */
 window.APP_INTRO = {
-  title: "Body OS",
+  brand: "Body OS",
+  title: "نظام الجسم",
   paragraph: "كتالوج وفيديوهات وتمارين: تبحث عن التمرين، تشاهد الفيديو، وتطبّق.",
   points: [
-    "٢٨٧ درسًا في اللياقة والأداء، مرتبة في مسارات",
+    "{count} درسًا في اللياقة والأداء، مرتبة في مسارات",
     "فيديوهات وتمارين مشروحة خطوة بخطوة",
     "متابعة يومية للحمل والتقدم"
   ],
@@ -18,16 +19,39 @@ window.APP_INTRO = {
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16"/><path d="M8.5 16.5v-4.5"/><path d="M13 16.5V8.5"/><path d="M17.5 16.5v-2.5"/></svg>'
   ];
 
+  function arNum(n) {
+    return String(n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".charAt(+d); });
+  }
+
+  function lessonCount() {
+    try {
+      if (window.LS && typeof window.LS === "object") return Object.keys(window.LS).length;
+      if (window.LESSONS && window.LESSONS.length) return window.LESSONS.length;
+    } catch (e) {}
+    return 0;
+  }
+
+  function fillPoints() {
+    var I = window.APP_INTRO || {};
+    var n = lessonCount();
+    return (I.points || []).map(function (t) {
+      if (t.indexOf("{count}") < 0) return t;
+      if (n > 0) return t.replace("{count}", arNum(n));
+      return t.replace("{count} ", "").replace("درسًا", "دروس");
+    });
+  }
+
   function injectCss() {
     if (document.getElementById("boIntroCss")) return;
     var s = document.createElement("style");
     s.id = "boIntroCss";
     s.textContent = [
       ".bo-intro{position:fixed;inset:0;z-index:200;background:var(--bg,#f6f1e7);display:flex;align-items:center;justify-content:center;padding:24px 20px;overflow:auto}",
-      ".bo-intro-in{width:100%;max-width:420px}",
-      ".bo-intro h2{margin:0 0 10px;font-size:30px;line-height:1.3;font-weight:800;color:#c8102e}",
-      ".bo-intro p{margin:0 0 20px;font-size:16px;line-height:1.85;color:var(--tx,#221f1a)}",
-      ".bo-intro ul{list-style:none;margin:0 0 24px;padding:0}",
+      ".bo-intro-in{width:100%;max-width:420px;margin:auto}",
+      ".bo-intro-brand{font-size:14px;line-height:1.4;color:var(--mu,#8a8375);margin:0 0 4px}",
+      ".bo-intro h2{margin:0 0 12px;font-size:30px;line-height:1.3;font-weight:800;color:#c8102e}",
+      ".bo-intro p{margin:0 0 18px;font-size:16px;line-height:1.85;color:var(--tx,#221f1a)}",
+      ".bo-intro ul{list-style:none;margin:0 0 22px;padding:0}",
       ".bo-intro li{display:flex;gap:10px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--bd,#e6ddca);font-size:15px;line-height:1.7;color:var(--tx,#221f1a)}",
       ".bo-intro li:last-child{border-bottom:1px solid var(--bd,#e6ddca)}",
       ".bo-intro li svg{width:22px;height:22px;flex:none;margin-top:3px;color:#c8102e}",
@@ -49,9 +73,10 @@ window.APP_INTRO = {
     box.setAttribute("aria-modal", "true");
     box.innerHTML =
       '<div class="bo-intro-in">' +
-      '<h2>' + (I.title || "") + "</h2>" +
+      '<div class="bo-intro-brand">' + (I.brand || "") + "</div>" +
+      "<h2>" + (I.title || "") + "</h2>" +
       "<p>" + (I.paragraph || "") + "</p>" +
-      "<ul>" + (I.points || []).map(function (t, i) {
+      "<ul>" + fillPoints().map(function (t, i) {
         return "<li>" + (ICONS[i] || ICONS[0]) + "<span>" + t + "</span></li>";
       }).join("") + "</ul>" +
       '<button type="button" id="boIntroGo">' + (I.cta || "ابدأ") + "</button>" +
