@@ -1,53 +1,75 @@
-/* d138.js — عزل الأرقام المركّبة في سياق RTL (خطة ١٠-٥-١٠، نطاق ٩٥-١٠٠٪، تاريخ ١٩٧٩/١٩٨٠، زمن ١٧:٣٠) */
+/* d138.js — عزل الأكواد المركّبة في سياق RTL: خطط ٤-٣-٣، نتائج ٢-١، تواريخ ونطاقات بشرطة أو نقطة، ونسب لاتينية ٪٨٣ */
 (function () {
-  var LRI = "\u2066", PDI = "\u2069";
   var AR = "\u0660-\u0669";
-  var RE = new RegExp("(?:[" + AR + "]|[0-9])+(?:\\s*[-\u2013\u2014/:\u00d7x]\\s*(?:[" + AR + "]|[0-9])+)+", "g");
+  var NUM = "(?:[" + AR + "]|[0-9])";
+  var RES = [
+    new RegExp(NUM + "+(?:\\s*-\\s*" + NUM + "+)+", "g"),          // خطط ونتائج ونطاقات: ٤-٣-٣، ٢-١، ٩٥-١٠٠
+    new RegExp(NUM + "+(?:[.\\u060C](?:" + NUM + "+))+", "g"),      // تواريخ بنقطة: ٢٠٢٦.١٢.٠٥
+    new RegExp("\\u066A\\s*[0-9]+(?:[.,][0-9]+)?", "g")        // نسبة لاتينية: ٪83
+  ];
+
   window.BO_BIDI_FIXED = 0;
 
-  function wrap(m) { return LRI + m + PDI; }
+  function matchAt(v) {
+    var hits = [], i, m;
+    for (i = 0; i < RES.length; i++) {
+      RES[i].lastIndex = 0;
+      while ((m = RES[i].exec(v))) hits.push({ s: m.index, e: m.index + m[0].length, t: m[0] });
+    }
+    hits.sort(function (a, b) { return a.s - b.s; });
+    var out = [], last = -1;
+    for (i = 0; i < hits.length; i++) { if (hits[i].s >= last) { out.push(hits[i]); last = hits[i].e; } }
+    return out;
+  }
 
-  function fixNode(t) {
+  function fixText(t) {
+    if (!t || t.nodeType !== 3) return;
+    var p = t.parentNode;
+    if (!p || (p.getAttribute && p.getAttribute("data-bo-num"))) return;
     var v = t.data;
-    if (!v || v.indexOf(LRI) >= 0) return;
-    RE.lastIndex = 0;
-    if (!RE.test(v)) return;
-    RE.lastIndex = 0;
-    var nv = v.replace(RE, wrap);
-    if (nv !== v) { t.data = nv; window.BO_BIDI_FIXED++; }
+    if (!v || v.length < 3) return;
+    var hits = matchAt(v);
+    if (!hits.length) return;
+    var frag = document.createDocumentFragment(), last = 0, i, h, sp;
+    for (i = 0; i < hits.length; i++) {
+      h = hits[i];
+      if (h.s > last) frag.appendChild(document.createTextNode(v.slice(last, h.s)));
+      sp = document.createElement("span");
+      sp.setAttribute("data-bo-num", "1");
+      sp.setAttribute("dir", "ltr");
+      sp.style.direction = "ltr";
+      sp.style.unicodeBidi = "isolate-override";
+      if ((h.t.match(/-/g) || []).length >= 2) { sp.style.fontSize = "22px"; sp.style.fontWeight = "700"; }
+      sp.textContent = h.t;
+      frag.appendChild(sp);
+      last = h.e;
+    }
+    if (last < v.length) frag.appendChild(document.createTextNode(v.slice(last)));
+    p.replaceChild(frag, t);
+    window.BO_BIDI_FIXED++;
   }
 
   function walk(root) {
     if (!root) return;
-    if (root.nodeType === 3) { fixNode(root); return; }
+    if (root.nodeType === 3) { fixText(root); return; }
     if (root.nodeType !== 1) return;
     var tag = root.tagName;
     if (tag === "SCRIPT" || tag === "STYLE" || tag === "TEXTAREA" || tag === "INPUT" || tag === "CODE") return;
-    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
-    var list = [], n;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), list = [], n;
     while ((n = w.nextNode())) list.push(n);
-    for (var i = 0; i < list.length; i++) fixNode(list[i]);
-  }
-
-  var pending = null;
-  function schedule() {
-    if (pending) return;
-    pending = requestAnimationFrame(function () { pending = null; walk(document.getElementById("app") || document.body); });
+    for (var i = 0; i < list.length; i++) fixText(list[i]);
   }
 
   window.addEventListener("load", function () {
-    walk(document.body);
+    walk(document.getElementById("app") || document.body);
     var app = document.getElementById("app");
-    if (app) {
-      new MutationObserver(function (ms) {
-        for (var i = 0; i < ms.length; i++) {
-          var m = ms[i];
-          if (m.type === "characterData") { if (m.target && m.target.data && m.target.data.indexOf(LRI) < 0) { fixNode(m.target); } continue; }
-          for (var j = 0; j < m.addedNodes.length; j++) walk(m.addedNodes[j]);
-        }
-        schedule();
-      }).observe(app, { childList: true, subtree: true, characterData: true });
-    }
-    schedule();
+    if (!app) return;
+    new MutationObserver(function (ms) {
+      for (var i = 0; i < ms.length; i++) {
+        var m = ms[i];
+        if (m.type === "characterData") { fixText(m.target); continue; }
+        for (var j = 0; j < m.addedNodes.length; j++) walk(m.addedNodes[j]);
+      }
+    }).observe(app, { childList: true, subtree: true, characterData: true });
   });
 })();
