@@ -1,4 +1,4 @@
-window.BO_VERSION="13.58";
+window.BO_VERSION="13.59";
 /* Body OS: رسوم وتحريك خطوات التمارين (SVG داخل التطبيق، يعمل بلا إنترنت) */
 (function(){
   const ARD=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
@@ -235,7 +235,7 @@ function fix(g){var out=[],tk=[],nm=[];
 /* v13.48: الشريط السفلي: مساحة آمنة أكبر وارتفاع يستوعب السطر كاملًا، ومسافة أسفل المحتوى كي لا يُقطع. */
 (function(){
   var s=document.createElement("style");
-  s.textContent="nav.tab{padding-bottom:max(env(safe-area-inset-bottom),14px)!important}nav.tab a{min-height:64px!important;padding:8px 2px 6px!important;line-height:1.35!important}nav.tab a span{font-size:.75rem!important;line-height:1.4!important;padding-bottom:2px}main,#app,.wrap{padding-bottom:110px}";
+  s.textContent="nav.tab{padding-bottom:max(env(safe-area-inset-bottom),14px)!important}nav.tab a{min-height:64px!important;padding:8px 2px 6px!important;line-height:1.35!important}nav.tab a span{font-size:.75rem!important;line-height:1.4!important;padding-bottom:2px}main,#app,.wrap{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}";
   (document.head||document.documentElement).appendChild(s);
 })();
 
@@ -268,7 +268,7 @@ function fix(g){var out=[],tk=[],nm=[];
   var css=[
 ":root,[data-theme=dark],[data-theme=light]{--bg:#f6f1e7;--card:#fffaf0;--card2:#efe6d2;--tx:#1f2328;--mu:#5b636b;--ac:#c8102e;--ac2:#d97706;--bd:#e2d9c6;--bad:#b91c1c;--ok:#c2410c;--w:#efe6d2;--fs:18px}",
 "html,html[data-fs]{font-size:18px!important}",
-"body{font-family:Cairo,'IBM Plex Arabic',Plex,'Noto Naskh Arabic','Segoe UI',Tahoma,sans-serif!important;line-height:1.75;background:var(--bg);color:var(--tx);padding-bottom:90px}",
+"body{font-family:Cairo,'IBM Plex Arabic',Plex,'Noto Naskh Arabic','Segoe UI',Tahoma,sans-serif!important;line-height:1.75;background:var(--bg);color:var(--tx);padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}",
 "*{box-shadow:none!important;text-shadow:none!important}",
 "main{max-width:900px;padding:12px 12px 90px}",
 "h2{font-size:1.45rem;color:#c8102e;margin:.3em 0}h3{font-size:1.05rem;color:var(--tx)}h4{font-size:1.2rem;color:#d97706}",
