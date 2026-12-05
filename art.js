@@ -1,4 +1,4 @@
-window.BO_VERSION="13.57";
+window.BO_VERSION="13.58";
 /* Body OS: رسوم وتحريك خطوات التمارين (SVG داخل التطبيق، يعمل بلا إنترنت) */
 (function(){
   const ARD=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
@@ -488,7 +488,7 @@ function fix(g){var out=[],tk=[],nm=[];
     if(st){
       var b=st.querySelector('b'), sp=st.querySelector('span');
       if(b&&/^[0٠]$/.test(b.textContent.trim())){
-        b.textContent='ابدأ'; if(sp)sp.textContent='سلسلتك النهاردة';
+        b.textContent='ابدأ'; if(sp)sp.textContent='سلسلتك اليوم';
       }
     }
     var cand=document.querySelectorAll('b,span,strong,em,i');
@@ -542,7 +542,7 @@ function fix(g){var out=[],tk=[],nm=[];
     var b=st.querySelector('b'), sp=st.querySelector('span');
     if(b&&b.textContent.trim()==='ابدأ'){
       b.textContent='ابدأ سلسلتك';
-      if(sp&&sp.textContent.indexOf('سلسلتك')>=0)sp.textContent='النهاردة';
+      if(sp&&sp.textContent.indexOf('سلسلتك')>=0)sp.textContent='اليوم';
     }
   }
 
