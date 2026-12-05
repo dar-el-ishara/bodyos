@@ -1,4 +1,4 @@
-window.BO_VERSION="13.51";
+window.BO_VERSION="13.52";
 /* Body OS: رسوم وتحريك خطوات التمارين (SVG داخل التطبيق، يعمل بلا إنترنت) */
 (function(){
   const ARD=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
@@ -505,4 +505,45 @@ function fix(g){var out=[],tk=[],nm=[];
   window.addEventListener('hashchange',function(){setTimeout(all,80)});
   var mo=new MutationObserver(function(){clearTimeout(window.__boT);window.__boT=setTimeout(all,120)});
   try{mo.observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
+})();
+/* v13.52: (1) الشريط الأحمر على حرف الكارت لا على حرف الصفحة، (2) سهم SVG بدل الحرف ‹، (3) كارت السلسلة جملة كاملة. */
+(function(){
+  function css(){
+    if(document.getElementById('bo-t4'))return;
+    var st=document.createElement('style'); st.id='bo-t4';
+    st.textContent=".lesson{border-right:0!important}"
+      +".lesson .card{border-right:4px solid #c8102e!important}"
+      +".lesson>section{border-right:0!important}"
+      +"html,body{overflow-x:hidden}"
+      +".hero h1{white-space:nowrap!important;font-size:1.2rem!important;letter-spacing:-.2px}"
+      +"@media(min-width:400px){.hero h1{font-size:1.42rem!important}}"
+      +".hero .streak{flex:0 0 96px!important;width:96px!important;max-width:96px!important;box-sizing:border-box;padding:8px 4px!important}"
+      +".hero .streak b{font-size:1rem!important;line-height:1.2;display:block}"
+      +".hero .streak span{font-size:.7rem!important;line-height:1.25;display:block}";
+    (document.head||document.documentElement).appendChild(st);
+  }
+  var CH='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin:0 2px"><path d="M15 5l-7 7 7 7"/></svg>';
+  var NX='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin:0 2px"><path d="M9 5l7 7-7 7"/></svg>';
+  function fixBack(){
+    var as=document.querySelectorAll('a.back,a.pn a');
+    for(var i=0;i<as.length;i++){
+      var a=as[i], h=a.innerHTML;
+      if(h.indexOf('\u2039')>=0||h.indexOf('\u203a')>=0){
+        a.innerHTML=h.split('\u2039').join(CH).split('\u203a').join(NX);
+      }
+    }
+  }
+  function fixStreak(){
+    var st=document.querySelector('.streak'); if(!st)return;
+    var b=st.querySelector('b'), sp=st.querySelector('span');
+    if(b&&b.textContent.trim()==='ابدأ'){
+      b.textContent='ابدأ سلسلتك';
+      if(sp&&sp.textContent.indexOf('سلسلتك')>=0)sp.textContent='النهاردة';
+    }
+  }
+  function run(){ try{css();fixBack();fixStreak();}catch(e){} }
+  run();
+  document.addEventListener('DOMContentLoaded',run);
+  window.addEventListener('hashchange',function(){setTimeout(run,60)});
+  setInterval(run,1500);
 })();
