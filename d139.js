@@ -104,8 +104,15 @@
     fixHeads();
   }
 
+  var tmr = null;
+  function later() {
+    if (tmr) clearTimeout(tmr);
+    tmr = setTimeout(function () { tmr = null; fixPalette(); fixHeads(); }, 400);
+  }
+
   window.addEventListener("load", function () {
     pass();
+    later();
     var app = document.getElementById("app");
     if (!app) return;
     new MutationObserver(function (ms) {
@@ -114,11 +121,10 @@
         for (var j = 0; j < m.addedNodes.length; j++) walk(m.addedNodes[j]);
       }
       hideLatin();
-      fixPalette();
-      fixHeads();
     }).observe(app, { childList: true, subtree: true });
-    new MutationObserver(function () { fixPalette(); fixHeads(); })
+    new MutationObserver(function () { later(); })
       .observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    window.addEventListener("hashchange", later);
   });
 })();
 document.write('<script src="data/tracks438.js"><\/script>');
