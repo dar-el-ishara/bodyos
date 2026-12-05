@@ -4,10 +4,10 @@
   var ZERO = /(^|[\s،:.·()\[\]|])\u0660(?=$|[\s،:.·()\[\]|])/g;
 
   var REMAP = {
-    "rgb(91, 99, 107)": "#1f2328",
-    "rgb(239, 230, 210)": "#f6f1e7",
-    "rgb(255, 255, 255)": "#fffaf0",
-    "rgb(34, 34, 34)": "#1f2328"
+    "rgb(91, 99, 107)": "var(--mu)",
+    "rgb(239, 230, 210)": "var(--bg)",
+    "rgb(255, 255, 255)": "var(--card)",
+    "rgb(34, 34, 34)": "var(--tx)"
   };
 
   function fixNode(t) {
@@ -83,7 +83,7 @@
       if (e.getAttribute("data-bo-hd")) continue;
       if (getComputedStyle(e).color !== "rgb(217, 119, 6)") continue;
       e.setAttribute("data-bo-hd", "1");
-      e.style.color = "#1f2328";
+      e.style.color = "var(--tx)";
       e.style.fontWeight = "700";
     }
   }
