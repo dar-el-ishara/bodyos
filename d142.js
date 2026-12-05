@@ -19,3 +19,4 @@
     new MutationObserver(fix).observe(document.documentElement, { childList: true, subtree: true });
   } catch (e) {}
 })();
+document.write('<script src="d143.js"><\/script>');
