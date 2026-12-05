@@ -1,7 +1,14 @@
-/* d139.js — صفر واقف لوحده يتكتب «صفر»، وأي رقم عربي-هندي أقل من ١٨px يترفع لـ١٨ */
+/* d139.js — صفر واقف لوحده يتكتب «صفر»، وأي رقم عربي-هندي أقل من ١٨px يترفع لـ١٨، وتوحيد الألوان على نظام التصميم */
 (function () {
   var AR = /[\u0660-\u0669]/;
   var ZERO = /(^|[\s،:.·()\[\]|])\u0660(?=$|[\s،:.·()\[\]|])/g;
+
+  var REMAP = {
+    "rgb(91, 99, 107)": "#1f2328",
+    "rgb(239, 230, 210)": "#f6f1e7",
+    "rgb(255, 255, 255)": "#fffaf0",
+    "rgb(34, 34, 34)": "#1f2328"
+  };
 
   function fixNode(t) {
     if (!t || t.nodeType !== 3) return;
@@ -17,7 +24,6 @@
       p.style.fontSize = "18px";
     }
   }
-
 
   function hideLatin(root) {
     var app = root || document.getElementById("app");
@@ -36,6 +42,25 @@
     }
   }
 
+  function fixPalette(root) {
+    var app = root || document.getElementById("app");
+    if (!app) return;
+    var all = app.querySelectorAll("*");
+    for (var i = 0; i < all.length; i++) {
+      var e = all[i];
+      if (e.hasAttribute("data-bo-pal")) continue;
+      var cs = getComputedStyle(e);
+      var changed = false;
+      var c = cs.color;
+      if (REMAP[c]) { e.style.color = REMAP[c]; changed = true; }
+      var bg = cs.backgroundColor;
+      if (REMAP[bg]) { e.style.backgroundColor = REMAP[bg]; changed = true; }
+      var bd = cs.borderTopColor;
+      if (REMAP[bd] && cs.borderTopWidth !== "0px") { e.style.borderColor = REMAP[bd]; changed = true; }
+      if (changed) e.setAttribute("data-bo-pal", "1");
+    }
+  }
+
   function walk(root) {
     if (!root) return;
     if (root.nodeType === 3) { fixNode(root); return; }
@@ -48,17 +73,23 @@
     for (var i = 0; i < list.length; i++) fixNode(list[i]);
   }
 
-  window.addEventListener("load", function () {
+  function pass() {
     hideLatin();
     walk(document.getElementById("app") || document.body);
+    fixPalette();
+  }
+
+  window.addEventListener("load", function () {
+    pass();
     var app = document.getElementById("app");
     if (!app) return;
     new MutationObserver(function (ms) {
       for (var i = 0; i < ms.length; i++) {
         var m = ms[i];
         for (var j = 0; j < m.addedNodes.length; j++) walk(m.addedNodes[j]);
-        hideLatin();
       }
+      hideLatin();
+      fixPalette();
     }).observe(app, { childList: true, subtree: true });
   });
 })();
