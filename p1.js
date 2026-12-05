@@ -13,4 +13,16 @@ window.TRACKS.forEach(function(t){t.units.forEach(function(u){u.lessons.forEach(
  var refs=(l.refs||[]).concat([R9]), goals=(l.goals||[]).slice(); if(goals.indexOf(G9)<0) goals.push(G9);
  u.lessons[i]=Object.assign({},l,{body:b,refs:refs,goals:goals});
 });});});
+
+/* v13.46 patch: تعميق sp1 من PMC4723183 */
+(function(){
+var ADDX="<h3>القوة والقفز مع تسارع 10 أمتار: دراسة 28 لاعبًا</h3><p>دراسة ارتباطية (PMC4723183) على 28 لاعبًا في رياضات الملاعب الكبيرة جرّبت العلاقة بين تسارع 10 أمتار وخطوات الجري (الطول والتردد وزمن التلامس وزمن الطيران) وأداء عضلات الساق (القدرة والصلابة والقوة). قيست القدرة بالقفز المعاكس (CMJ) واختبار خمس وثبات (5BT) ومؤشر القوة التفاعلية بالقفز من ارتفاع 40 سم، وقيست صلابة الساق بالنط، والقوة بأقصى ثلاث تكرارات للقرفصاء.</p><p>الأرقام: ارتبط ارتفاع CMJ بالسرعة في كل المقاطع (r بين 0.40 و0.54)، وارتبط 5BT ومؤشر القوة التفاعلية بالسرعة في مقاطع محددة (0.37 إلى 0.47). ولم ترتبط صلابة الساق بخطوات التسارع. وارتبطت القوة الأكبر بزمن طيران أقصر في أول 5 أمتار (r بين -0.46 و-0.51) وبخطوة أطول في 10 أمتار (0.38).</p><p>حدود: الارتباطات منخفضة إلى متوسطة (r تربيع من 0.14 إلى 0.29)، أي أن القوة تفسر جزءًا صغيرًا فقط من التسارع، والباقي للتقنية، وهذه علاقة ارتباط لا تجربة تدريب. واستنتاج مني: اجمع بين تمرين القوة والقفز والتقنية، ولا تعتمد على أحدها وحده.</p>", RX={"t": "Interaction Between Leg Muscle Performance and Sprint Acceleration Kinematics (PMC4723183)", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4723183/"}, GX="معرفة أن قوة الساق وقفزها ارتبطتا بالتسارع ارتباطًا متوسطًا لا كاملًا";
+window.TRACKS.forEach(function(t){t.units.forEach(function(u){u.lessons.forEach(function(l,i){
+ if(l.id!=="sp1"||String(l.body).indexOf("PMC4723183")>=0) return;
+ var b=String(l.body), at=b.indexOf("<p>المصدر");
+ b= at>=0 ? b.slice(0,at)+ADDX+b.slice(at) : b+ADDX;
+ var refs=(l.refs||[]).concat([RX]), goals=(l.goals||[]).slice(); if(goals.indexOf(GX)<0) goals.push(GX);
+ u.lessons[i]=Object.assign({},l,{body:b,refs:refs,goals:goals});
+});});});
+})();
 })();
