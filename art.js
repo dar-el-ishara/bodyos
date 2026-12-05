@@ -1,4 +1,4 @@
-window.BO_VERSION="13.52";
+window.BO_VERSION="13.53";
 /* Body OS: رسوم وتحريك خطوات التمارين (SVG داخل التطبيق، يعمل بلا إنترنت) */
 (function(){
   const ARD=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
@@ -506,7 +506,7 @@ function fix(g){var out=[],tk=[],nm=[];
   var mo=new MutationObserver(function(){clearTimeout(window.__boT);window.__boT=setTimeout(all,120)});
   try{mo.observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
 })();
-/* v13.52: (1) الشريط الأحمر على حرف الكارت لا على حرف الصفحة، (2) سهم SVG بدل الحرف ‹، (3) كارت السلسلة جملة كاملة. */
+/* v13.53: (1) شريط الكارت الكبير حد علوي 6px داخل الحدود، (2) سهم SVG بدل الحرف ‹، (3) كارت السلسلة جملة كاملة، (4) عناوين الكروت سطر واحد على 360. */
 (function(){
   function css(){
     if(document.getElementById('bo-t4'))return;
@@ -515,11 +515,14 @@ function fix(g){var out=[],tk=[],nm=[];
       +".lesson .card{border-right:4px solid #c8102e!important}"
       +".lesson>section{border-right:0!important}"
       +"html,body{overflow-x:hidden}"
+      +".hero{border-right:0!important;border-top:6px solid #c8102e!important;border-radius:16px!important;overflow:hidden!important}"
       +".hero h1{white-space:nowrap!important;font-size:1.2rem!important;letter-spacing:-.2px}"
       +"@media(min-width:400px){.hero h1{font-size:1.42rem!important}}"
       +".hero .streak{flex:0 0 96px!important;width:96px!important;max-width:96px!important;box-sizing:border-box;padding:8px 4px!important}"
       +".hero .streak b{font-size:1rem!important;line-height:1.2;display:block}"
-      +".hero .streak span{font-size:.7rem!important;line-height:1.25;display:block}";
+      +".hero .streak span{font-size:.7rem!important;line-height:1.25;display:block}"
+      +".tile b{white-space:nowrap}"
+      +"@media(max-width:389px){.tile b{font-size:.86rem!important;line-height:1.25!important}.tile{padding:10px 8px!important}}";
     (document.head||document.documentElement).appendChild(st);
   }
   var CH='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin:0 2px"><path d="M15 5l-7 7 7 7"/></svg>';
