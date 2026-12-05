@@ -1,4 +1,4 @@
-window.BO_VERSION="13.47";
+window.BO_VERSION="13.48";
 /* Body OS: رسوم وتحريك خطوات التمارين (SVG داخل التطبيق، يعمل بلا إنترنت) */
 (function(){
   const ARD=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
@@ -63,16 +63,25 @@ window.BO_VERSION="13.47";
     });
   }
 
-  const L=(a,b)=>`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}"/>`;
+  const f1=v=>v.toFixed(1);
+  const SEGS=[["torso","sho","hip",11,"#f59e0b"],["thigh","hip","knee",8.5,"#fbbf24"],["shin","knee","ankle",6.5,"#fcd34d"],["foot","ankle","toe",4.5,"#fde68a"],["uarm","sho","elb",6,"#f59e0b"],["farm","elb","wri",4.5,"#fbbf24"],["neck","sho","head",4.5,"#f59e0b"]];
+  const JTS=[["hip","hip",4.6],["sho","sho",4.8],["knee","knee",3.9],["elb","elb",3.1],["ankle","ankle",3.1],["wri","wri",2.6]];
+  function segs(q,named){
+    let s='';
+    SEGS.forEach(function(g){const A=q[g[1]],B=q[g[2]],d=named?' data-seg="'+g[0]+'"':'',u=named?' data-seg="'+g[0]+'-u"':'';
+      s+=`<line${u} x1="${f1(A[0])}" y1="${f1(A[1])}" x2="${f1(B[0])}" y2="${f1(B[1])}" style="stroke:#2b1d0a;stroke-width:${g[3]+3}px;stroke-linecap:round;fill:none"/>`;
+      s+=`<line${d} x1="${f1(A[0])}" y1="${f1(A[1])}" x2="${f1(B[0])}" y2="${f1(B[1])}" style="stroke:${g[4]};stroke-width:${g[3]}px;stroke-linecap:round;fill:none"/>`;});
+    JTS.forEach(function(j){const P=q[j[1]];if(!P)return;
+      s+=`<circle${named?' data-seg="j-'+j[0]+'"':''} cx="${f1(P[0])}" cy="${f1(P[1])}" r="${j[2]}" style="fill:#fff4d6;stroke:#2b1d0a;stroke-width:1.2px"/>`;});
+    s+=`<circle${named?' data-seg="head"':''} cx="${f1(q.head[0])}" cy="${f1(q.head[1])}" r="${HR}" style="fill:#fde68a;stroke:#2b1d0a;stroke-width:1.6px"/>`;
+    return s;
+  }
   function fig(p){
     const q=pts(p);
     let s='';
-    s+=`<line class="gnd" x1="8" y1="106" x2="112" y2="106"/>`;
-    s+=`<g class="limb">${L(q.hip,q.knee)}${L(q.knee,q.ankle)}${L(q.ankle,q.toe)}${L(q.sho,q.hip)}${L(q.sho,q.elb)}${L(q.elb,q.wri)}</g>`;
-    s+=`<circle class="hd" cx="${q.head[0].toFixed(1)}" cy="${q.head[1].toFixed(1)}" r="${HR}"/>`;
-    s+=`<circle class="jt" cx="${q.hip[0].toFixed(1)}" cy="${q.hip[1].toFixed(1)}" r="2.2"/>`;
-    s+=`<circle class="jt" cx="${q.sho[0].toFixed(1)}" cy="${q.sho[1].toFixed(1)}" r="2.2"/>`;
-    s+=`<circle class="jt" cx="${q.knee[0].toFixed(1)}" cy="${q.knee[1].toFixed(1)}" r="2"/>`;
+    s+=`<ellipse cx="60" cy="107" rx="30" ry="4" style="fill:rgba(245,158,11,.22)"/>`;
+    s+=`<line x1="8" y1="106" x2="112" y2="106" style="stroke:#5a4630;stroke-width:1.5px;stroke-linecap:round"/>`;
+    s+=segs(q,false);
     return s;
   }
 
@@ -87,13 +96,10 @@ window.BO_VERSION="13.47";
   function setPose(svg,pat,ph){
     const q=pts(poseAt(pat,ph));
     const g=n=>svg.querySelector('[data-seg="'+n+'"]');
-    const set=(n,a,b)=>{const el=g(n);if(el){el.setAttribute('x1',a[0].toFixed(2));el.setAttribute('y1',a[1].toFixed(2));el.setAttribute('x2',b[0].toFixed(2));el.setAttribute('y2',b[1].toFixed(2));}};
-    set('torso',q.sho,q.hip); set('thigh',q.hip,q.knee); set('shin',q.knee,q.ankle); set('foot',q.ankle,q.toe);
-    set('uarm',q.sho,q.elb); set('farm',q.elb,q.wri);
+    const set=(n,a,b)=>{['','-u'].forEach(function(sf){const el=g(n+sf);if(el){el.setAttribute('x1',a[0].toFixed(2));el.setAttribute('y1',a[1].toFixed(2));el.setAttribute('x2',b[0].toFixed(2));el.setAttribute('y2',b[1].toFixed(2));}});};
+    SEGS.forEach(function(d){set(d[0],q[d[1]],q[d[2]]);});
+    JTS.forEach(function(j){const el=g('j-'+j[0]),P=q[j[1]];if(el&&P){el.setAttribute('cx',P[0].toFixed(2));el.setAttribute('cy',P[1].toFixed(2));}});
     const hd=g('head'); if(hd){hd.setAttribute('cx',q.head[0].toFixed(2));hd.setAttribute('cy',q.head[1].toFixed(2));}
-    const j1=g('hip'); if(j1){j1.setAttribute('cx',q.hip[0].toFixed(2));j1.setAttribute('cy',q.hip[1].toFixed(2));}
-    const j2=g('sho'); if(j2){j2.setAttribute('cx',q.sho[0].toFixed(2));j2.setAttribute('cy',q.sho[1].toFixed(2));}
-    const j3=g('knee'); if(j3){j3.setAttribute('cx',q.knee[0].toFixed(2));j3.setAttribute('cy',q.knee[1].toFixed(2));}
     const sh=svg.querySelector('.ash');
     if(sh){const k=Math.max(0.5,Math.min(1.1,1-(104-q.hip[1])/95));sh.setAttribute('rx',(26*k).toFixed(1));sh.setAttribute('ry',(4*k).toFixed(1));}
   }
@@ -165,20 +171,9 @@ window.BO_VERSION="13.47";
       const svg=`<svg class="animfig" data-pat="${pat}" viewBox="0 0 120 120" role="img" aria-label="حركة التمرين">
         <defs><radialGradient id="agr" cx="50%" cy="32%" r="80%"><stop offset="0" stop-color="#2a1518"/><stop offset="1" stop-color="#160d10"/></radialGradient></defs>
         <rect x="0" y="0" width="120" height="120" rx="16" fill="url(#agr)"/>
-        <ellipse class="ash" cx="60" cy="107" rx="26" ry="4"/>
-        <line class="gnd" x1="8" y1="106" x2="112" y2="106"/>
-        <g class="limb">
-          <line data-seg="torso" x1="${q.sho[0].toFixed(1)}" y1="${q.sho[1].toFixed(1)}" x2="${q.hip[0].toFixed(1)}" y2="${q.hip[1].toFixed(1)}"/>
-          <line data-seg="thigh" x1="${q.hip[0].toFixed(1)}" y1="${q.hip[1].toFixed(1)}" x2="${q.knee[0].toFixed(1)}" y2="${q.knee[1].toFixed(1)}"/>
-          <line data-seg="shin" x1="${q.knee[0].toFixed(1)}" y1="${q.knee[1].toFixed(1)}" x2="${q.ankle[0].toFixed(1)}" y2="${q.ankle[1].toFixed(1)}"/>
-          <line data-seg="foot" x1="${q.ankle[0].toFixed(1)}" y1="${q.ankle[1].toFixed(1)}" x2="${q.toe[0].toFixed(1)}" y2="${q.toe[1].toFixed(1)}"/>
-          <line data-seg="uarm" x1="${q.sho[0].toFixed(1)}" y1="${q.sho[1].toFixed(1)}" x2="${q.elb[0].toFixed(1)}" y2="${q.elb[1].toFixed(1)}"/>
-          <line data-seg="farm" x1="${q.elb[0].toFixed(1)}" y1="${q.elb[1].toFixed(1)}" x2="${q.wri[0].toFixed(1)}" y2="${q.wri[1].toFixed(1)}"/>
-        </g>
-        <circle class="hd" data-seg="head" cx="${q.head[0].toFixed(1)}" cy="${q.head[1].toFixed(1)}" r="${HR}"/>
-        <circle class="jt" data-seg="hip" cx="${q.hip[0].toFixed(1)}" cy="${q.hip[1].toFixed(1)}" r="2.2"/>
-        <circle class="jt" data-seg="sho" cx="${q.sho[0].toFixed(1)}" cy="${q.sho[1].toFixed(1)}" r="2.2"/>
-        <circle class="jt" data-seg="knee" cx="${q.knee[0].toFixed(1)}" cy="${q.knee[1].toFixed(1)}" r="2"/>
+        <ellipse class="ash" cx="60" cy="107" rx="26" ry="4" style="fill:rgba(245,158,11,.22)"/>
+        <line x1="8" y1="106" x2="112" y2="106" style="stroke:#5a4630;stroke-width:1.5px;stroke-linecap:round"/>
+        ${segs(q,true)}
       </svg>`;
       return `<div class="animbox"><div class="animhead"><b>الحركة خطوة بخطوة</b><button type="button" class="animbtn" aria-pressed="true">إيقاف</button></div>
         <div class="animstage">${svg}</div>
@@ -235,4 +230,11 @@ function fix(g){var out=[],tk=[],nm=[];
   window.addEventListener("hashchange",function(){setTimeout(fx,50)});
   window.addEventListener("load",fx);
   new MutationObserver(function(){ if(!busy) setTimeout(fx,0); }).observe(document.documentElement,{childList:true,subtree:true});
+})();
+
+/* v13.48: الشريط السفلي: مساحة آمنة أكبر وارتفاع يستوعب السطر كاملًا، ومسافة أسفل المحتوى كي لا يُقطع. */
+(function(){
+  var s=document.createElement("style");
+  s.textContent="nav.tab{padding-bottom:max(env(safe-area-inset-bottom),14px)!important}nav.tab a{min-height:64px!important;padding:8px 2px 6px!important;line-height:1.35!important}nav.tab a span{font-size:.75rem!important;line-height:1.4!important;padding-bottom:2px}main,#app,.wrap{padding-bottom:110px}";
+  (document.head||document.documentElement).appendChild(s);
 })();
