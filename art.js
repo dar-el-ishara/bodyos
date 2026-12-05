@@ -1,4 +1,4 @@
-window.BO_VERSION="13.56";
+window.BO_VERSION="13.57";
 /* Body OS: رسوم وتحريك خطوات التمارين (SVG داخل التطبيق، يعمل بلا إنترنت) */
 (function(){
   const ARD=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
@@ -546,6 +546,19 @@ function fix(g){var out=[],tk=[],nm=[];
     }
   }
 
+
+  function tileNums(){
+    var sp=document.querySelectorAll('.tile span');
+    for(var i=0;i<sp.length;i++){
+      var e=sp[i];
+      if(e.getAttribute('data-bo-num')) continue;
+      var t=(e.textContent||'').replace(/\s+/g,' ').trim();
+      var m=t.match(/^([\u0660-\u06690-9]+)\s+(.+)$/);
+      if(!m) continue;
+      e.setAttribute('data-bo-num','1');
+      e.innerHTML='<b style="font-size:20px;font-weight:800;line-height:1">'+m[1]+'</b> <span style="font-size:14px">'+m[2]+'</span>';
+    }
+  }
   function digitSizes(){
     var all=document.body?document.body.querySelectorAll('*'):[];
     var re=/[\u0660-\u0669]/;
@@ -567,7 +580,7 @@ function fix(g){var out=[],tk=[],nm=[];
       if(e.style&&e.style.getPropertyValue('--tc')) e.style.setProperty('--tc','#c8102e','important');
     }
   }
-  function run(){ try{css();fixBack();fixStreak();fixTc();digitSizes();}catch(e){} }
+  function run(){ try{css();fixBack();fixStreak();fixTc();tileNums();digitSizes();}catch(e){} }
   run();
   document.addEventListener('DOMContentLoaded',run);
   window.addEventListener('hashchange',function(){setTimeout(run,60)});
