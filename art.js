@@ -220,3 +220,19 @@ function fix(g){var out=[],tk=[],nm=[];
  return out}
 (window.TRACKS||[]).forEach(function(t){(t.units||[]).forEach(function(u){(u.lessons||[]).forEach(function(l){if(l&&l.goals&&l.goals.length){var f=fix(l.goals);if(f.length!==l.goals.length)l.goals=f}})})});
 }catch(e){}})();
+
+/* v13.47b: لا إنجليزية في الواجهة: «Body Academy» تصبح «أكاديمية الجسم» (اسم التطبيق Body OS يبقى كما اختاره صاحبه). */
+(function(){
+  var busy=false;
+  function fx(){
+    if(busy||!document.body) return; busy=true;
+    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+    while((n=w.nextNode())){ if(n.nodeValue.indexOf("Body Academy")>=0) n.nodeValue=n.nodeValue.split("Body Academy").join("أكاديمية الجسم"); }
+    busy=false;
+  }
+  fx();
+  document.addEventListener("DOMContentLoaded",fx);
+  window.addEventListener("hashchange",function(){setTimeout(fx,50)});
+  window.addEventListener("load",fx);
+  new MutationObserver(function(){ if(!busy) setTimeout(fx,0); }).observe(document.documentElement,{childList:true,subtree:true});
+})();
